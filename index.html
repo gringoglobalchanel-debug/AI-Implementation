@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Implementation OS</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#060608;--s1:#0d0d12;--s2:#13131a;--s3:#1a1a24;
+  --border:#222230;--border2:#2d2d40;
+  --accent:#00e5a0;--accent2:#7b61ff;--accent3:#ff6b6b;
+  --text:#eeeef5;--muted:#7777a0;--muted2:#4a4a6a;
+  --mono:'IBM Plex Mono',monospace;
+  --display:'Syne',sans-serif;
+  --body:'Manrope',sans-serif;
+  --r:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--body);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(0,229,160,.025) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(0,229,160,.025) 1px,transparent 1px);
+  background-size:48px 48px;pointer-events:none;z-index:0}
+.app{max-width:860px;margin:0 auto;padding:2rem 1.25rem 6rem;position:relative;z-index:1}
+
+/* HEADER */
+.header{text-align:center;padding:2rem 0 2.5rem}
+.os-badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);
+  font-size:10px;letter-spacing:.15em;color:var(--accent);
+  border:1px solid rgba(0,229,160,.3);padding:5px 14px;border-radius:100px;margin-bottom:1.25rem}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.header h1{font-family:var(--display);font-size:clamp(26px,6vw,46px);font-weight:800;
+  letter-spacing:-.03em;line-height:1.05;margin-bottom:.75rem}
+.header h1 em{font-style:normal;color:var(--accent)}
+.header p{font-size:14px;color:var(--muted);font-weight:300;max-width:480px;margin:0 auto}
+
+/* CARD */
+.card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:1.75rem;margin-bottom:1.5rem}
+.slabel{font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--muted2);
+  text-transform:uppercase;margin-bottom:1.25rem;display:flex;align-items:center;gap:10px}
+.slabel::after{content:'';flex:1;height:1px;background:var(--border)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.g1{margin-bottom:1rem}
+.fg{display:flex;flex-direction:column;gap:6px}
+.fg label{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.fg input,.fg select,.fg textarea{
+  background:var(--s2);border:1px solid var(--border2);border-radius:8px;
+  padding:10px 13px;font-size:14px;color:var(--text);font-family:var(--body);
+  outline:none;width:100%;transition:border-color .2s,box-shadow .2s;appearance:none}
+.fg select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%237777a0'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 13px center;padding-right:34px;cursor:pointer}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,229,160,.1)}
+.fg textarea{resize:vertical;min-height:72px;line-height:1.6}
+.cc{font-family:var(--mono);font-size:10px;color:var(--muted2);text-align:right;margin-top:3px}
+.run-btn{width:100%;margin-top:1.25rem;padding:15px;font-family:var(--display);font-size:15px;
+  font-weight:700;letter-spacing:.03em;color:var(--bg);background:var(--accent);border:none;
+  border-radius:10px;cursor:pointer;transition:transform .15s,box-shadow .2s;position:relative;overflow:hidden}
+.run-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.15),transparent)}
+.run-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,229,160,.3)}
+.run-btn:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* PIPELINE */
+.pipeline{display:none;margin-bottom:1.5rem}
+.pipeline.visible{display:block}
+.p-label{font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--muted2);
+  text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:10px}
+.p-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.p-track{display:flex;overflow-x:auto;padding-bottom:4px}
+.p-track::-webkit-scrollbar{height:3px}
+.p-track::-webkit-scrollbar-thumb{background:var(--border2)}
+.snode{flex:1;min-width:130px;background:var(--s1);border:1px solid var(--border);
+  padding:12px 14px;position:relative;transition:border-color .3s,background .3s}
+.snode:first-child{border-radius:10px 0 0 10px}
+.snode:last-child{border-radius:0 10px 10px 0}
+.snode:not(:last-child){border-right:none}
+.snode.active{border-color:var(--accent);background:rgba(0,229,160,.04)}
+.snode.done{border-color:rgba(0,229,160,.4)}
+.snode.err{border-color:rgba(255,107,107,.4)}
+.sn-ic{font-size:18px;margin-bottom:5px}
+.sn-nm{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin-bottom:3px}
+.sn-st{font-size:11px;color:var(--muted2)}
+.snode.active .sn-st{color:var(--accent)}
+.snode.done .sn-st{color:rgba(0,229,160,.8)}
+.snode.err .sn-st{color:var(--accent3)}
+.sn-bar{height:2px;background:var(--border);margin-top:8px;border-radius:1px;overflow:hidden}
+.sn-bf{height:100%;width:0%;background:var(--accent);border-radius:1px;transition:width .5s ease}
+.snode.done .sn-bf{width:100%}
+.snode:not(:last-child)::after{content:'›';position:absolute;right:-8px;top:50%;
+  transform:translateY(-50%);font-size:16px;color:var(--muted2);z-index:2;
+  background:var(--bg);padding:0 2px}
+.snode.done:not(:last-child)::after{color:var(--accent)}
+
+/* RESULTS */
+.results{display:none}
+.results.visible{display:block}
+.rblock{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);
+  margin-bottom:1rem;overflow:hidden;transition:border-color .3s}
+.rblock.active{border-color:var(--accent)}
+.rblock.done{border-color:rgba(0,229,160,.25)}
+.rb-hd{padding:14px 18px;display:flex;align-items:center;gap:12px;
+  background:var(--s2);border-bottom:1px solid var(--border);
+  cursor:pointer;user-select:none;transition:background .2s}
+.rb-hd:hover{background:var(--s3)}
+.rb-ic{font-size:20px;flex-shrink:0}
+.rb-info{flex:1}
+.rb-nm{font-family:var(--display);font-size:13px;font-weight:700;margin-bottom:2px}
+.rb-ds{font-size:11px;color:var(--muted)}
+.rb-bdg{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+  padding:3px 10px;border-radius:100px;border:1px solid;flex-shrink:0}
+.rb-bdg.waiting{color:var(--muted2);border-color:var(--border2)}
+.rb-bdg.running{color:var(--accent);border-color:rgba(0,229,160,.4);animation:pb 1.5s infinite}
+@keyframes pb{0%,100%{opacity:1}50%{opacity:.3}}
+.rb-bdg.done{color:rgba(0,229,160,.8);border-color:rgba(0,229,160,.3)}
+.rb-bdg.err{color:var(--accent3);border-color:rgba(255,107,107,.3)}
+.rb-body{padding:1.5rem;display:none}
+.rb-body.open{display:block}
+.out-txt{font-size:13.5px;line-height:1.9;color:var(--text);white-space:pre-wrap;font-family:var(--body)}
+.sk-w{display:flex;flex-direction:column;gap:8px}
+.sk{height:13px;background:linear-gradient(90deg,var(--s2),var(--s3),var(--s2));
+  background-size:200% 100%;animation:sk 1.4s infinite;border-radius:3px}
+@keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.sk.w80{width:80%}.sk.w60{width:60%}.sk.w90{width:90%}.sk.w40{width:40%}
+
+/* ACTION BAR */
+.abar{display:none;margin-top:1.5rem;padding:1.25rem 1.5rem;
+  background:var(--s1);border:1px solid var(--border);border-radius:var(--r);flex-direction:column;gap:1rem}
+.abar.visible{display:flex}
+.abar h3{font-family:var(--display);font-size:15px;font-weight:700}
+.abar p{font-size:12px;color:var(--muted)}
+.abtns{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:.25rem}
+.abtn{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;
+  letter-spacing:.06em;text-transform:uppercase;padding:9px 16px;border-radius:8px;
+  border:1px solid;cursor:pointer;transition:transform .15s,box-shadow .15s;background:transparent}
+.abtn:hover{transform:translateY(-1px)}
+.abtn.gen{color:#fff;background:var(--accent2);border-color:var(--accent2);font-size:12px;padding:11px 22px}
+.abtn.gen:hover{box-shadow:0 6px 24px rgba(123,97,255,.4)}
+.abtn.gen:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.abtn.exec{color:var(--bg);background:var(--accent);border-color:var(--accent);font-size:12px;padding:11px 22px}
+.abtn.exec:hover{box-shadow:0 6px 20px rgba(0,229,160,.35)}
+.abtn.p{color:var(--bg);background:var(--accent);border-color:var(--accent)}
+.abtn.p:hover{box-shadow:0 6px 20px rgba(0,229,160,.3)}
+.abtn.s{color:var(--text);border-color:var(--border2)}
+.abtn.s:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ── PLAN DE IMPLEMENTACIÓN ── */
+.impl-plan{display:none;margin-top:1.5rem;border-radius:var(--r);overflow:hidden;border:1px solid var(--border2)}
+.impl-plan.visible{display:block}
+.ip-header{background:linear-gradient(135deg,rgba(123,97,255,.15),rgba(0,229,160,.08));
+  padding:1.25rem 1.5rem;border-bottom:1px solid var(--border2);display:flex;align-items:center;gap:12px}
+.ip-header-icon{font-size:22px}
+.ip-header-info{flex:1}
+.ip-header h3{font-family:var(--display);font-size:16px;font-weight:700;margin-bottom:3px}
+.ip-header p{font-size:12px;color:var(--muted)}
+.ip-header-tag{font-family:var(--mono);font-size:9px;letter-spacing:.12em;
+  color:var(--accent2);border:1px solid rgba(123,97,255,.35);padding:3px 10px;border-radius:100px}
+.ip-body{padding:1.5rem;background:var(--s1)}
+
+/* Skeleton del plan */
+.ip-skeleton{display:flex;flex-direction:column;gap:14px}
+.ip-sk-row{display:flex;align-items:center;gap:12px}
+.ip-sk-num{width:28px;height:28px;border-radius:50%;background:var(--s3);flex-shrink:0;animation:sk 1.4s infinite;background-size:200% 100%}
+.ip-sk-line{height:12px;border-radius:3px;background:linear-gradient(90deg,var(--s2),var(--s3),var(--s2));background-size:200% 100%;animation:sk 1.4s infinite}
+
+/* Fases del plan */
+.plan-phase{margin-bottom:1.5rem}
+.plan-phase:last-child{margin-bottom:0}
+.phase-label{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted2);margin-bottom:.75rem;display:flex;align-items:center;gap:8px}
+.phase-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+.plan-steps{display:flex;flex-direction:column;gap:.6rem}
+.plan-step{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;
+  background:var(--s2);border:1px solid var(--border);border-radius:10px;
+  transition:border-color .2s,background .2s;animation:stepIn .4s ease both}
+@keyframes stepIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.plan-step:hover{border-color:var(--border2);background:var(--s3)}
+.step-num{width:26px;height:26px;border-radius:50%;background:rgba(123,97,255,.15);
+  border:1px solid rgba(123,97,255,.3);display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:10px;font-weight:500;color:var(--accent2);flex-shrink:0;margin-top:1px}
+.step-body{flex:1}
+.step-title{font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:3px;line-height:1.4}
+.step-desc{font-size:12px;color:var(--muted);line-height:1.6}
+.step-tag{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.08em;
+  text-transform:uppercase;padding:2px 8px;border-radius:4px;margin-top:5px}
+.step-tag.quick{background:rgba(0,229,160,.1);color:var(--accent);border:1px solid rgba(0,229,160,.2)}
+.step-tag.setup{background:rgba(123,97,255,.1);color:var(--accent2);border:1px solid rgba(123,97,255,.2)}
+.step-tag.growth{background:rgba(255,200,0,.08);color:#ffc800;border:1px solid rgba(255,200,0,.2)}
+.step-skill{font-family:var(--mono);font-size:9px;color:var(--muted2);margin-top:4px}
+
+/* CTA al final del plan */
+.plan-cta{margin-top:1.5rem;padding:1.25rem;
+  background:linear-gradient(135deg,rgba(0,229,160,.06),rgba(123,97,255,.06));
+  border:1px solid rgba(0,229,160,.2);border-radius:10px;
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.plan-cta-text{flex:1}
+.plan-cta-text h4{font-family:var(--display);font-size:14px;font-weight:700;margin-bottom:4px}
+.plan-cta-text p{font-size:12px;color:var(--muted);line-height:1.6}
+.plan-cta-btn{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;
+  letter-spacing:.06em;text-transform:uppercase;padding:12px 24px;border-radius:9px;
+  border:none;cursor:pointer;background:var(--accent);color:var(--bg);font-weight:500;
+  transition:transform .15s,box-shadow .2s;white-space:nowrap;flex-shrink:0}
+.plan-cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,229,160,.35)}
+
+/* ── CHAT COACH ── */
+.impl-chat{display:none;margin-top:1.5rem;border:1px solid var(--accent2);border-radius:var(--r);overflow:hidden}
+.impl-chat.visible{display:block}
+.impl-header{background:var(--accent2);padding:14px 18px;display:flex;align-items:center;gap:10px}
+.ih-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.5);animation:blink 2s infinite}
+.impl-header h3{font-family:var(--display);font-size:14px;font-weight:700;color:#fff;flex:1}
+.ih-tag{font-family:var(--mono);font-size:10px;color:rgba(255,255,255,.6);letter-spacing:.1em}
+.chat-msgs{height:450px;overflow-y:auto;padding:1.25rem;display:flex;flex-direction:column;gap:1rem;background:var(--s1)}
+.chat-msgs::-webkit-scrollbar{width:4px}
+.chat-msgs::-webkit-scrollbar-thumb{background:var(--border2)}
+.cmsg{display:flex;gap:10px}
+.cmsg.agent{align-self:flex-start;max-width:88%}
+.cmsg.user{align-self:flex-end;flex-direction:row-reverse;max-width:75%}
+.cav{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;margin-top:2px}
+.cmsg.agent .cav{background:rgba(123,97,255,.2);border:1px solid rgba(123,97,255,.3)}
+.cmsg.user .cav{background:rgba(0,229,160,.15);border:1px solid rgba(0,229,160,.3)}
+.cbub{padding:10px 14px;border-radius:12px;font-size:13.5px;line-height:1.75}
+.cmsg.agent .cbub{background:var(--s2);border:1px solid var(--border);color:var(--text);border-radius:4px 12px 12px 12px}
+.cmsg.user .cbub{background:rgba(0,229,160,.1);border:1px solid rgba(0,229,160,.2);color:var(--text);border-radius:12px 4px 12px 12px}
+.tarea-box{margin-top:10px;padding:10px 13px;background:rgba(123,97,255,.12);border:1px solid rgba(123,97,255,.35);border-radius:8px}
+.tarea-label{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--accent2);text-transform:uppercase;margin-bottom:5px}
+.tarea-content{font-size:13px;line-height:1.7;color:var(--text)}
+.typing-bub{display:flex;align-items:center;gap:4px;padding:12px 14px;background:var(--s2);border:1px solid var(--border);border-radius:4px 12px 12px 12px}
+.typing-bub span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:ty .8s infinite}
+.typing-bub span:nth-child(2){animation-delay:.15s}
+.typing-bub span:nth-child(3){animation-delay:.3s}
+@keyframes ty{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.chat-inp-area{display:flex;gap:10px;padding:1rem;background:var(--s2);border-top:1px solid var(--border)}
+.chat-inp{flex:1;background:var(--s1);border:1px solid var(--border2);border-radius:8px;
+  padding:10px 13px;font-size:14px;color:var(--text);font-family:var(--body);outline:none;transition:border-color .2s}
+.chat-inp:focus{border-color:var(--accent2)}
+.chat-btn{background:var(--accent2);border:none;border-radius:8px;padding:10px 18px;
+  color:#fff;font-family:var(--mono);font-size:12px;cursor:pointer;white-space:nowrap;transition:opacity .2s}
+.chat-btn:hover{opacity:.85}
+.chat-btn:disabled{opacity:.4;cursor:not-allowed}
+
+@media(max-width:580px){
+  .g2{grid-template-columns:1fr}.card{padding:1.25rem}.snode{min-width:100px}
+  .cmsg.agent,.cmsg.user{max-width:95%}
+  .plan-cta{flex-direction:column}
+  .plan-cta-btn{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="header">
+  <div class="os-badge"><span class="live-dot"></span>AI Implementation OS · v2.0</div>
+  <h1>Convierte negocios<br/>en máquinas de <em>resultados</em></h1>
+  <p>Detecta tu objetivo y ejecuta skills especializadas en cadena automáticamente.</p>
+</div>
+
+<div class="card">
+  <div class="slabel">Datos del negocio</div>
+  <div class="g2">
+    <div class="fg"><label>Tipo de negocio</label>
+      <input type="text" id="negocio" placeholder="Ej: Clínica dental, Tienda online..."/></div>
+    <div class="fg"><label>Empleados</label>
+      <select id="empleados">
+        <option value="1 solo fundador">1 — Solo fundador</option>
+        <option value="2 a 5 empleados" selected>2 – 5 empleados</option>
+        <option value="6 a 15 empleados">6 – 15 empleados</option>
+        <option value="16 a 50 empleados">16 – 50 empleados</option>
+        <option value="más de 50 empleados">Más de 50</option>
+      </select></div>
+  </div>
+  <div class="g2">
+    <div class="fg"><label>Objetivo principal</label>
+      <select id="objetivo">
+        <option value="clientes">Conseguir más clientes</option>
+        <option value="operaciones">Automatizar operaciones</option>
+        <option value="admin">Reducir carga administrativa</option>
+        <option value="marketing">Escalar marketing digital</option>
+        <option value="retencion">Mejorar retención de clientes</option>
+        <option value="costos">Reducir costos operativos</option>
+      </select></div>
+    <div class="fg"><label>Nivel digital actual</label>
+      <select id="digital">
+        <option value="muy bajo, todo manual">Muy bajo (todo manual)</option>
+        <option value="básico, WhatsApp y Excel" selected>Básico (WhatsApp + Excel)</option>
+        <option value="intermedio, usa software o CRM">Intermedio (usa software)</option>
+        <option value="avanzado, herramientas integradas">Avanzado (integrado)</option>
+      </select></div>
+  </div>
+  <div class="g1">
+    <div class="fg"><label>Contexto adicional <span style="font-family:var(--body);text-transform:none;letter-spacing:0;font-weight:300">(opcional)</span></label>
+      <textarea id="contexto" placeholder="Ej: 20 clientes/día, agenda por llamada, quiero automatizar WhatsApp..."></textarea>
+      <div class="cc" id="cc">0 / 500</div></div>
+  </div>
+  <button class="run-btn" id="runBtn" onclick="iniciar()">⚡ Ejecutar sistema de IA</button>
+</div>
+
+<div class="pipeline" id="pipeline">
+  <div class="p-label">Pipeline en ejecución</div>
+  <div class="p-track" id="ptrack"></div>
+</div>
+
+<div class="results" id="results"></div>
+
+<!-- ACTION BAR — botón Generar Plan primero, luego utils -->
+<div class="abar" id="abar">
+  <div>
+    <h3>✅ Sistema completo generado</h3>
+    <p>Todas las skills ejecutadas. Genera tu plan de implementación paso a paso y luego ejecútalo con el Coach IA.</p>
+  </div>
+  <div class="abtns">
+    <button class="abtn gen" id="genPlanBtn" onclick="generarPlan()">🗺 Generar Plan de Implementación</button>
+    <button class="abtn p" onclick="descargarPDF()">📄 Descargar PDF</button>
+    <button class="abtn s" id="copyBtn" onclick="copiarTodo()">📋 Copiar todo</button>
+    <button class="abtn s" onclick="reiniciar()">🔄 Nuevo negocio</button>
+  </div>
+</div>
+
+<!-- PLAN DE IMPLEMENTACIÓN -->
+<div class="impl-plan" id="implPlan">
+  <div class="ip-header">
+    <div class="ip-header-icon">🗺</div>
+    <div class="ip-header-info">
+      <h3>Plan de Implementación</h3>
+      <p>Pasos ordenados para ejecutar tu sistema de IA</p>
+    </div>
+    <span class="ip-header-tag">PASO A PASO</span>
+  </div>
+  <div class="ip-body" id="ipBody">
+    <!-- contenido generado dinámicamente -->
+  </div>
+</div>
+
+<!-- CHAT COACH -->
+<div class="impl-chat" id="implChat">
+  <div class="impl-header">
+    <div class="ih-dot"></div>
+    <h3>Coach de Implementación IA</h3>
+    <span class="ih-tag">MODO EJECUCIÓN</span>
+  </div>
+  <div class="chat-msgs" id="chatMsgs"></div>
+  <div class="chat-inp-area">
+    <input class="chat-inp" id="chatInp"
+      placeholder="Escribe 'listo' cuando termines la tarea, o haz cualquier pregunta..."
+      onkeydown="if(event.key==='Enter')enviarMsg()"/>
+    <button class="chat-btn" id="chatBtn" onclick="enviarMsg()">Enviar ↗</button>
+  </div>
+</div>
+
+</div>
+<script>
+const CHAINS = {
+  clientes:[
+    {id:'offer',icon:'🎯',name:'Offer Validator',desc:'Valida y afila la propuesta de valor',
+     prompt:b=>`Eres un experto en diseño de ofertas irresistibles. Analiza este negocio y genera:
+
+Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
+
+Responde EXACTAMENTE con este formato (sin introducción):
+
+🎯 DIAGNÓSTICO DE OFERTA ACTUAL
+[Qué está vendiendo hoy y por qué no convierte al máximo]
+
+💎 PROPUESTA DE VALOR OPTIMIZADA
+[Reformulación clara orientada al beneficio del cliente ideal]
+
+🔥 HERO OFFER (oferta irresistible)
+[Oferta específica: qué incluye, precio sugerido, garantía, bonus]
+
+👤 CLIENTE IDEAL (ICP)
+[Perfil exacto: quién es, qué le duele, qué desea, dónde está]
+
+⚠️ TOP 3 OBJECIONES Y CÓMO DESARMARLAS
+[Objeción → respuesta exacta]
+
+✅ SCORE DE LA OFERTA
+[Puntuación 1-10 con 3 ajustes prioritarios antes de salir al mercado]`},
+    {id:'leads',icon:'📋',name:'List Builder',desc:'Estrategia de prospección y captación',
+     prompt:b=>`Eres un experto en generación de leads y prospección digital para PYMEs.
+
+Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
+
+Responde EXACTAMENTE con este formato:
+
+📋 TOP 3 CANALES DE PROSPECCIÓN
+[Canal → justificación → potencial de leads/semana]
+
+🎣 TÁCTICA POR CANAL
+[Para cada canal: acción específica, frecuencia, mensaje de apertura]
+
+📱 SCRIPTS LISTOS PARA USAR
+[Script WhatsApp, DM Instagram y email frío — adaptados al negocio]
+
+🔄 SECUENCIA DE SEGUIMIENTO (5 pasos)
+[Touchpoint 1 al 5: qué decir, cuándo y por qué canal]
+
+📊 META REALISTA DE LEADS
+[Cuántos leads/semana en 30 días con este sistema ejecutado correctamente]
+
+🛠 HERRAMIENTAS PARA IMPLEMENTAR HOY
+[Lista con herramientas gratuitas o de bajo costo — listas para usar]`},
+    {id:'funnel',icon:'🏗',name:'Funnel Architect',desc:'Embudo de conversión completo',
+     prompt:b=>`Eres un arquitecto de funnels de ventas para negocios locales y online.
+
+Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
+
+Responde EXACTAMENTE con este formato:
+
+🏗 ARQUITECTURA DEL FUNNEL
+Lead → Interés → Decisión → Compra → Recompra (con puntos de automatización en cada etapa)
+
+📄 ESTRUCTURA DE LANDING PAGE
+[Sección por sección: Hero, Problema, Solución, Prueba social, Oferta, CTA, FAQ]
+
+🤖 AUTOMATIZACIÓN DEL FUNNEL
+[Qué ocurre automáticamente en cada etapa: mensajes, emails, recordatorios]
+
+📊 5 KPIs ESENCIALES
+[Métrica → cómo medirla → benchmark realista para este negocio]
+
+💰 PROYECCIÓN DE CONVERSIÓN
+[Con X leads/mes → cierres esperados → ingresos proyectados]
+
+⚙️ STACK TÉCNICO
+[Herramientas exactas para construir este funnel con costos mensuales en USD]`},
+    {id:'closer',icon:'🤖',name:'AI Closer',desc:'Agente de ventas con IA en WhatsApp',
+     prompt:b=>`Eres experto en implementar agentes de ventas con IA para WhatsApp y web.
+
+Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
+
+Responde EXACTAMENTE con este formato:
+
+🤖 PERSONALIDAD DEL AGENTE IA
+[Nombre, tono, estilo, límites de lo que puede y no puede hacer]
+
+💬 ÁRBOL DE CONVERSACIÓN
+Bienvenida → Calificación → Presentación → Manejo de objeciones → Cierre → Agenda
+
+📝 MENSAJES EXACTOS DEL AGENTE
+[Escribe el texto completo de: bienvenida, 3 preguntas de calificación, presentación de oferta, cierre]
+
+🔗 INTEGRACIONES
+[WhatsApp API + CRM + Agenda: cómo conectarlos, herramientas, pasos]
+
+⚙️ CONFIGURACIÓN TÉCNICA
+[Plataforma, system prompt, variables dinámicas, cuándo escalar a humano]
+
+📈 KPIs DEL AGENTE
+[Tasa de respuesta objetivo, conversión lead→cita, tiempo de respuesta máximo]`}
+  ],
+  operaciones:[
+    {id:'pmap',icon:'🗺',name:'Process Mapper',desc:'Mapea y diagnostica procesos actuales',
+     prompt:b=>`Eres experto en optimización operacional para PYMEs.
+Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
+🗺 MAPA DE PROCESOS ACTUALES\n[Los 6-8 procesos principales]\n\n🔴 TOP 3 CUELLOS DE BOTELLA\n[Proceso→falla→costo]\n\n✅ AUTOMATIZABLES HOY\n[Cuáles en menos de 2 semanas]\n\n📋 NECESITAN SOP PRIMERO\n[Cuáles estandarizar antes]\n\n💡 3 QUICK WINS ESTA SEMANA\n[Sin tecnología ni inversión]\n\n🗓 ROADMAP 30/60/90 DÍAS\n[Qué optimizar en cada etapa]`},
+    {id:'auto',icon:'⚙️',name:'Automation Builder',desc:'Diseña las automatizaciones exactas',
+     prompt:b=>`Eres experto en automatización con Make y Zapier.
+Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
+⚙️ AUTOMATIZACIONES PRIORITARIAS\n[Trigger→Acción→Resultado→Herramienta]\n\n🔧 CONFIGURACIÓN TÉCNICA\n[Plataforma, pasos, tiempo]\n\n📦 STACK TECNOLÓGICO\n[Herramienta→para qué→USD/mes]\n\n⏱ TIEMPO AHORRADO\n[Automatización→horas/semana]\n\n💰 ROI A 3 MESES\n[Costo→ahorro→recuperación]\n\n🚀 PLAN SEMANA A SEMANA\n[30 días para tenerlo todo]`},
+    {id:'kpi',icon:'📊',name:'KPI Dashboard',desc:'Métricas y sistema de control',
+     prompt:b=>`Eres experto en business intelligence para PYMEs.
+Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
+📊 KPIs ESENCIALES\n[8-10: nombre, definición, cómo medir, benchmark]\n\n🎯 KPIs OPERACIONALES\n[Eficiencia, velocidad, calidad]\n\n💰 KPIs FINANCIEROS\n[Ingresos, costos, margen]\n\n📅 SISTEMA DE REVISIÓN\n[Diario/semanal/mensual]\n\n🛠 DASHBOARD GOOGLE SHEETS\n[Pestañas y fórmulas gratis]\n\n🚨 ALERTAS TEMPRANAS\n[5 señales de peligro]`},
+    {id:'sop',icon:'📖',name:'SOP Generator',desc:'Procedimientos estándar de operación',
+     prompt:b=>`Eres experto en documentación de procesos.
+Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
+📖 TOP 5 SOPs PRIORITARIOS\n[Proceso→por qué primero]\n\n📝 TEMPLATE DE SOP\n[Estructura exacta]\n\n🔄 SOP #1 COMPLETO\n[El más urgente completo]\n\n👥 ONBOARDING CON SOPs\n[Entrenar empleado en 1 semana]\n\n🗂 GESTIÓN DOCUMENTAL\n[Dónde, nomenclatura, quién actualiza]\n\n⚡ PLAN 30 DÍAS\n[Todos los SOPs sin parar operaciones]`}
+  ],
+  admin:[
+    {id:'audit',icon:'🔍',name:'Admin Auditor',desc:'Audita la carga administrativa actual',
+     prompt:b=>`Eres experto en optimización administrativa para PYMEs.
+Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
+🔍 INVENTARIO ADMINISTRATIVO\n[Tareas con horas/semana]\n\n🔴 TOP 5 LADRONES DE TIEMPO\n[Tarea→horas→dinero→impacto]\n\n🤖 AUTOMATIZABLE HOY\n[Tarea→herramienta→ahorro]\n\n📋 DELEGAR O TERCERIZAR\n[Qué y a quién con costo]\n\n💰 COSTO REAL DE INEFICIENCIA\n[Horas×valor hora=dinero perdido]\n\n⚡ PLAN 30 DÍAS\n[Reducir 60%+ de carga admin]`},
+    {id:'docs',icon:'📄',name:'Doc Automator',desc:'Automatiza documentos y facturas',
+     prompt:b=>`Eres experto en automatización documental no-code.
+Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
+📄 DOCUMENTOS A AUTOMATIZAR\n[Lista completa]\n\n⚙️ GENERACIÓN AUTOMÁTICA\n[Doc→trigger→herramienta→envío]\n\n🤖 IA PARA DOCUMENTOS\n[OCR, extracción, clasificación]\n\n💾 ARCHIVO DIGITAL\n[Estructura, nombres, automático]\n\n🔗 INTEGRACIONES\n[Factura+CRM+Email+Firma]\n\n💰 ROI\n[Inversión→ahorro→recuperación]`},
+    {id:'fin',icon:'💰',name:'Finance Tracker',desc:'Control financiero automatizado',
+     prompt:b=>`Eres experto en finanzas para PYMEs sin contador.
+Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
+💰 SISTEMA FINANCIERO BÁSICO\n[Qué registrar, cómo, frecuencia]\n\n📊 DASHBOARD GOOGLE SHEETS\n[Pestañas exactas]\n\n🤖 AUTOMATIZACIONES\n[Categorización, alertas, reportes]\n\n📈 5 NÚMEROS CLAVE/SEMANA\n[Métrica→cálculo→señal]\n\n⚠️ ALARMAS FINANCIERAS\n[6 indicadores de peligro]\n\n🛠 STACK MENOS $50/MES\n[Herramienta→función→costo]`},
+    {id:'ai-asst',icon:'🧠',name:'AI Assistant Setup',desc:'Asistente IA personalizado para admin',
+     prompt:b=>`Eres experto en asistentes IA para negocios.
+Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
+🧠 TOP 10 TAREAS DEL ASISTENTE\n[Específicas para este negocio]\n\n⚙️ SYSTEM PROMPT COMPLETO\n[Listo para pegar en Claude/ChatGPT]\n\n📝 10 PROMPTS LISTOS\n[Tarea→prompt exacto]\n\n🔗 INTEGRACIONES\n[Email+calendario+CRM+WhatsApp]\n\n📚 ENTRENAMIENTO\n[Darle conocimiento del negocio]\n\n🚀 7 DÍAS\n[Día a día para tenerlo funcionando]`}
+  ],
+  marketing:[
+    {id:'content',icon:'🎨',name:'Content Engine',desc:'Motor de contenido automatizado con IA',
+     prompt:b=>`Eres experto en marketing de contenido para PYMEs.
+Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
+🎨 ESTRATEGIA DE CONTENIDO\n[Pilares, tono, formatos por plataforma]\n\n📅 CALENDARIO 4 SEMANAS\n[Tema, formato, plataforma, objetivo]\n\n🤖 FLUJO CON IA\n[Crear contenido en 30 min/semana]\n\n📱 FORMATOS QUE CONVIERTEN\n[Por ROI para este negocio]\n\n📊 MÉTRICAS\n[KPIs y herramientas gratis]\n\n⚙️ STACK COMPLETO\n[Herramienta→función→costo]`},
+    {id:'ads',icon:'📣',name:'Ad Strategist',desc:'Estrategia de publicidad pagada',
+     prompt:b=>`Eres experto en Meta Ads y Google Ads para PYMEs.
+Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
+📣 PLATAFORMA RECOMENDADA\n[1-2 con justificación de ROI]\n\n🎯 SEGMENTACIÓN EXACTA\n[Audiencias listas para configurar]\n\n📋 ESTRUCTURA DE CAMPAÑAS\n[Campaña→Conjuntos→Anuncios+presupuesto]\n\n✍️ 3 VARIANTES DE COPY\n[Hook, cuerpo, CTA — texto completo]\n\n🖼 GUÍA DE CREATIVOS\n[Qué mostrar, qué evitar]\n\n💰 PROYECCIÓN\n[USD/mes→leads→ventas→ROAS]`},
+    {id:'email',icon:'📨',name:'Email & WA Marketing',desc:'Secuencias automatizadas',
+     prompt:b=>`Eres experto en email y WhatsApp marketing.
+Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
+📨 EMAIL vs WHATSAPP\n[Cuándo usar cada canal]\n\n🔄 BIENVENIDA 5 MENSAJES\n[Día, hook, contenido, CTA]\n\n🔄 REACTIVACIÓN 3 MENSAJES\n[Para inactivos 30+ días]\n\n🔄 POST-COMPRA 4 MENSAJES\n[Para reseñas y recompra]\n\n📊 MÉTRICAS\n[Open rate, CTR, benchmarks]\n\n⚙️ CONFIGURACIÓN\n[Plataforma, setup, costos]`},
+    {id:'brand',icon:'✨',name:'Brand Builder',desc:'Identidad de marca digital',
+     prompt:b=>`Eres experto en branding para pequeñas empresas.
+Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
+✨ POSICIONAMIENTO\n[Propuesta única, diferenciador]\n\n🎨 IDENTIDAD VISUAL\n[Colores HEX, tipografías, estilo]\n\n🗣 VOZ Y TONO\n[Adjetivos, qué sí, qué nunca, ejemplos]\n\n📱 PRESENCIA MÍNIMA VIABLE\n[Perfiles, bio, primer mes]\n\n🏆 PRUEBA SOCIAL\n[Sistema automático de testimonios]\n\n📋 BRAND BOOK 1 PÁGINA\n[Reglas de consistencia]`}
+  ],
+  retencion:[
+    {id:'ret-audit',icon:'🔎',name:'Retention Auditor',desc:'Por qué se van los clientes',
+     prompt:b=>`Eres experto en retención de clientes para PYMEs.
+Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
+🔎 DIAGNÓSTICO\n[Por qué pierde clientes]\n\n📊 MÉTRICAS\n[Churn, LTV, NPS, recompra]\n\n🔴 MOMENTOS CRÍTICOS\n[Cuándo decide no volver]\n\n💡 5 ACCIONES INMEDIATAS\n[Esta semana]\n\n🤖 AUTOMATIZACIONES\n[Post-servicio, reactivación]\n\n📈 PROYECCIÓN\n[Retención+X% → ingresos extra]`},
+    {id:'loyalty',icon:'⭐',name:'Loyalty System',desc:'Programa de fidelización digital',
+     prompt:b=>`Eres experto en fidelización de clientes.
+Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
+⭐ PROGRAMA DISEÑADO\n[Tipo, mecánica, nombre, recompensas]\n\n🎁 BENEFICIOS\n[Niveles, canjes, cómo]\n\n📱 DIGITAL SIN APP\n[Herramientas simples]\n\n📣 LANZAMIENTO\n[Cómo comunicarlo]\n\n🤖 AUTOMATIZACIÓN\n[Puntos, recordatorios, reactivación]\n\n💰 ROI\n[Costo vs aumento LTV]`},
+    {id:'upsell',icon:'📈',name:'Upsell Engine',desc:'Ventas adicionales automáticas',
+     prompt:b=>`Eres experto en upsell y LTV para PYMEs.
+Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
+📈 OPORTUNIDADES\n[Adicionales para clientes actuales]\n\n🛒 ESCALERA\n[Entrada→Core→Premium→VIP+precios]\n\n💬 SCRIPTS\n[Persona, WhatsApp, email]\n\n🤖 UPSELL AUTOMÁTICO\n[Triggers correctos]\n\n📊 PROYECCIÓN\n[Ticket actual vs con sistema]\n\n⚙️ 7 DÍAS\n[Paso a paso no-code]`},
+    {id:'nps',icon:'💬',name:'Feedback & NPS',desc:'Reputación y feedback automático',
+     prompt:b=>`Eres experto en reputación online para PYMEs.
+Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
+💬 SISTEMA DE FEEDBACK\n[Cuándo, cómo, qué preguntar]\n\n⭐ ESTRATEGIA DE RESEÑAS\n[Sin ser invasivo]\n\n📊 ENCUESTA NPS\n[5 preguntas, herramienta]\n\n🔄 RESPUESTA A FEEDBACK\n[Críticas, elogios, tiempos]\n\n🤖 AUTOMATIZACIÓN\n[Envío, alertas, reportes]\n\n📈 50 RESEÑAS EN 90 DÍAS\n[Semana a semana]`}
+  ],
+  costos:[
+    {id:'cost',icon:'🔬',name:'Cost Auditor',desc:'Audita todos los costos',
+     prompt:b=>`Eres experto en reducción de costos para PYMEs.
+Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
+🔬 CATEGORÍAS DE COSTOS\n[Con % del ingreso recomendado]\n\n🔴 TOP 5 DESPERDICIOS\n[Área→cómo→impacto/mes]\n\n⚡ QUICK WINS ESTA SEMANA\n[5 acciones sin afectar calidad]\n\n🤖 TECNOLOGÍA\n[Automatizar para reducir horas]\n\n📊 BENCHMARK\n[% real vs % recomendado]\n\n💰 PROYECCIÓN\n[Ahorro en $ y % a 90 días]`},
+    {id:'vendor',icon:'🤝',name:'Vendor Optimizer',desc:'Optimiza proveedores',
+     prompt:b=>`Eres experto en gestión de proveedores para PYMEs.
+Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
+🤝 ESTRATEGIA\n[Evaluar, seleccionar, gestionar]\n\n💬 SCRIPT DE NEGOCIACIÓN\n[Guion completo]\n\n📋 SCORECARD\n[Criterios con peso]\n\n🔄 PROCESO DE COMPRAS\n[Solicitud→Pago automatizado]\n\n💰 AHORRO\n[Volumen, anticipado, consolidación]\n\n⚙️ HERRAMIENTAS\n[Stack con costos]`},
+    {id:'effic',icon:'⚡',name:'Efficiency Engine',desc:'Productividad del equipo',
+     prompt:b=>`Eres experto en productividad para equipos pequeños.
+Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
+⚡ DIAGNÓSTICO\n[Dónde pierde tiempo]\n\n🗓 DÍA/SEMANA IDEAL\n[Bloques para dueño y equipo]\n\n🤖 10 FORMAS DE USAR IA\n[Tarea→herramienta→tiempo ahorrado]\n\n📋 SISTEMA DE TAREAS\n[Herramienta, estructura, flujo]\n\n📊 MÉTRICAS\n[Output por persona]\n\n🚀 2 SEMANAS\n[Sin interrumpir operaciones]`},
+    {id:'roi',icon:'💵',name:'ROI Calculator',desc:'ROI de cada inversión',
+     prompt:b=>`Eres experto en ROI para PYMEs.
+Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
+💵 FRAMEWORK\n[Cómo decidir inversiones]\n\n📊 ROI POR ÁREA\n[Tecnología, marketing, personal]\n\n🎯 TOP 5 INVERSIONES\n[→ROI→recuperación→por qué primero]\n\n⚠️ EVITAR AHORA\n[Qué no gastar y por qué]\n\n📈 PROYECCIÓN 6 MESES\n[Ingresos, costos, utilidad]\n\n🗓 PLAN ESCALONADO\n[30/60/90 días según flujo]`}
+  ]
+};
+
+// ── ESTADO ──
+let biz={}, allResults={}, chatHistory=[], chatStarted=false;
+
+// CHAR COUNT
+const ctxEl=document.getElementById('contexto');
+const ccEl=document.getElementById('cc');
+ctxEl.addEventListener('input',()=>{
+  if(ctxEl.value.length>500)ctxEl.value=ctxEl.value.slice(0,500);
+  ccEl.textContent=ctxEl.value.length+' / 500';
+});
+
+// ── INICIAR SISTEMA ──
+async function iniciar(){
+  const negocio=document.getElementById('negocio').value.trim();
+  if(!negocio){document.getElementById('negocio').focus();return;}
+  biz={negocio,empleados:document.getElementById('empleados').value,objetivo:document.getElementById('objetivo').value,digital:document.getElementById('digital').value,ctx:ctxEl.value.trim()};
+  const chain=CHAINS[biz.objetivo];
+  allResults={};chatHistory=[];chatStarted=false;
+  const btn=document.getElementById('runBtn');
+  btn.disabled=true;btn.textContent='⚡ Ejecutando skills...';
+  buildPipeline(chain);buildResults(chain);
+  document.getElementById('pipeline').classList.add('visible');
+  document.getElementById('results').classList.add('visible');
+  document.getElementById('abar').classList.remove('visible');
+  document.getElementById('implPlan').classList.remove('visible');
+  document.getElementById('implChat').classList.remove('visible');
+  document.getElementById('chatMsgs').innerHTML='';
+  document.getElementById('ipBody').innerHTML='';
+  // Reset plan button
+  const gBtn=document.getElementById('genPlanBtn');
+  gBtn.disabled=false;gBtn.textContent='🗺 Generar Plan de Implementación';
+  for(let i=0;i<chain.length;i++)await runSkill(chain[i],biz);
+  btn.disabled=false;btn.textContent='⚡ Ejecutar sistema de IA';
+  document.getElementById('abar').classList.add('visible');
+  document.getElementById('abar').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function buildPipeline(chain){
+  const t=document.getElementById('ptrack');t.innerHTML='';
+  chain.forEach(s=>{const n=document.createElement('div');n.className='snode';n.id='nd-'+s.id;n.innerHTML=`<div class="sn-ic">${s.icon}</div><div class="sn-nm">${s.name}</div><div class="sn-st" id="nst-${s.id}">Esperando</div><div class="sn-bar"><div class="sn-bf" id="nbf-${s.id}"></div></div>`;t.appendChild(n);});
+}
+
+function buildResults(chain){
+  const r=document.getElementById('results');r.innerHTML='';
+  chain.forEach(s=>{const b=document.createElement('div');b.className='rblock';b.id='rb-'+s.id;b.innerHTML=`<div class="rb-hd" onclick="toggle('${s.id}')"><div class="rb-ic">${s.icon}</div><div class="rb-info"><div class="rb-nm">${s.name}</div><div class="rb-ds">${s.desc}</div></div><div class="rb-bdg waiting" id="bdg-${s.id}">En espera</div></div><div class="rb-body" id="bdy-${s.id}"><div class="sk-w"><div class="sk w80"></div><div class="sk w60"></div><div class="sk w90"></div><div class="sk w40"></div></div></div>`;r.appendChild(b);});
+}
+
+function toggle(id){document.getElementById('bdy-'+id).classList.toggle('open');}
+
+async function runSkill(skill,b){
+  const nd=document.getElementById('nd-'+skill.id),nst=document.getElementById('nst-'+skill.id),bdg=document.getElementById('bdg-'+skill.id),rb=document.getElementById('rb-'+skill.id),bdy=document.getElementById('bdy-'+skill.id);
+  nd.classList.add('active');nst.textContent='Ejecutando...';bdg.className='rb-bdg running';bdg.textContent='Ejecutando...';rb.classList.add('active');bdy.classList.add('open');rb.scrollIntoView({behavior:'smooth',block:'nearest'});
+  try{
+    const res=await fetch('http://localhost:3001/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({system:'Eres un experto en sistemas de IA para negocios reales. Sin introducciones ni cierres. Solo el contenido del formato solicitado.',messages:[{role:'user',content:skill.prompt(b)}]})});
+    const data=await res.json();
+    const text=(data.content||[]).map(c=>c.text||'').join('');
+    if(!text)throw new Error('Sin respuesta');
+    allResults[skill.id]={skill,text};
+    bdy.innerHTML=`<div class="out-txt">${esc(text)}</div>`;
+    nd.classList.remove('active');nd.classList.add('done');nst.textContent='✓ Listo';bdg.className='rb-bdg done';bdg.textContent='✓ Listo';rb.classList.remove('active');rb.classList.add('done');
+  }catch(e){
+    bdy.innerHTML=`<div style="color:var(--accent3);font-size:13px;font-family:var(--mono);line-height:1.8">❌ Error al ejecutar esta skill.<br>Verifica que el servidor esté corriendo:<br><code style="color:var(--accent)">node server.js</code><br><br>${esc(e.message)}</div>`;
+    nd.classList.remove('active');nd.classList.add('err');nst.textContent='Error';bdg.className='rb-bdg err';bdg.textContent='Error';rb.classList.remove('active');
+  }
+}
+
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+// ── GENERAR PLAN DE IMPLEMENTACIÓN ──
+async function generarPlan(){
+  const gBtn=document.getElementById('genPlanBtn');
+  gBtn.disabled=true;
+  gBtn.textContent='⏳ Generando plan...';
+
+  const plan=document.getElementById('implPlan');
+  const body=document.getElementById('ipBody');
+  plan.classList.add('visible');
+  plan.scrollIntoView({behavior:'smooth',block:'start'});
+
+  // Skeleton mientras carga
+  body.innerHTML=`<div class="ip-skeleton">
+    ${[80,55,70,45,65,50,75,40].map(w=>`
+      <div class="ip-sk-row">
+        <div class="ip-sk-num"></div>
+        <div class="ip-sk-line" style="width:${w}%"></div>
+      </div>`).join('')}
+  </div>`;
+
+  const planResumen=Object.values(allResults).map(({skill,text})=>`=== ${skill.name} ===\n${text}`).join('\n\n');
+
+  const systemPrompt=`Eres un experto en implementación de sistemas de IA para PYMEs. Tu tarea es crear un plan de implementación claro, ordenado y accionable basado en los resultados de un análisis de negocio.`;
+
+  const userPrompt=`Basándote en este plan completo generado para el negocio, crea un plan de implementación paso a paso.
+
+NEGOCIO: ${biz.negocio}
+EMPLEADOS: ${biz.empleados}
+OBJETIVO: ${biz.objetivo}
+NIVEL DIGITAL: ${biz.digital}
+${biz.ctx?'CONTEXTO: '+biz.ctx:''}
+
+RESULTADOS DEL ANÁLISIS:
+${planResumen}
+
+Genera el plan en formato JSON estricto (sin markdown, sin texto extra, solo JSON válido):
+{
+  "fases": [
+    {
+      "nombre": "Fase 1 — Fundamentos (Semana 1-2)",
+      "pasos": [
+        {
+          "titulo": "Título corto y accionable del paso",
+          "descripcion": "Descripción breve de qué hacer exactamente (1-2 frases)",
+          "tipo": "quick|setup|growth",
+          "skill": "Nombre de la skill de origen"
+        }
+      ]
+    }
+  ]
+}
+
+REGLAS:
+- Exactamente 3 fases: Fundamentos (sem 1-2), Construcción (sem 3-5), Escala (sem 6+)
+- Entre 3 y 5 pasos por fase (9-15 pasos en total)
+- tipo "quick" = acción inmediata sin tecnología
+- tipo "setup" = configurar herramienta o proceso
+- tipo "growth" = escalar o automatizar
+- Los pasos deben ser específicos para "${biz.negocio}", no genéricos
+- Ordenados de más fácil/urgente a más complejo`;
+
+  try{
+    const res=await fetch('http://localhost:3001/api/generate',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        system:systemPrompt,
+        messages:[{role:'user',content:userPrompt}]
+      })
+    });
+    const data=await res.json();
+    let text=(data.content||[]).map(c=>c.text||'').join('').trim();
+
+    // Limpiar markdown si viene envuelto
+    text=text.replace(/^```json\s*/,'').replace(/^```\s*/,'').replace(/\s*```$/,'').trim();
+
+    let planData;
+    try{planData=JSON.parse(text);}
+    catch(e){throw new Error('No se pudo parsear el plan: '+e.message);}
+
+    renderPlan(planData);
+    gBtn.textContent='✓ Plan generado';
+  }catch(e){
+    body.innerHTML=`<div style="color:var(--accent3);font-size:13px;font-family:var(--mono);line-height:1.9;padding:1rem 0">
+      ❌ Error al generar el plan.<br>Verifica que el servidor esté corriendo:<br>
+      <code style="color:var(--accent)">node server.js</code><br><br>${esc(e.message)}
+    </div>`;
+    gBtn.disabled=false;
+    gBtn.textContent='🗺 Generar Plan de Implementación';
+  }
+}
+
+function renderPlan(planData){
+  const body=document.getElementById('ipBody');
+  let stepNum=0;
+  let html='';
+
+  planData.fases.forEach(fase=>{
+    html+=`<div class="plan-phase">
+      <div class="phase-label">${esc(fase.nombre)}</div>
+      <div class="plan-steps">`;
+
+    fase.pasos.forEach((paso,i)=>{
+      stepNum++;
+      const delay=i*60;
+      html+=`<div class="plan-step" style="animation-delay:${delay}ms">
+        <div class="step-num">${stepNum}</div>
+        <div class="step-body">
+          <div class="step-title">${esc(paso.titulo)}</div>
+          <div class="step-desc">${esc(paso.descripcion)}</div>
+          <span class="step-tag ${esc(paso.tipo)}">${
+            paso.tipo==='quick'?'⚡ Quick win':
+            paso.tipo==='setup'?'⚙️ Setup':
+            '📈 Escala'
+          }</span>
+          <div class="step-skill">De: ${esc(paso.skill)}</div>
+        </div>
+      </div>`;
+    });
+
+    html+=`</div></div>`;
+  });
+
+  // CTA al final del plan
+  html+=`<div class="plan-cta">
+    <div class="plan-cta-text">
+      <h4>🚀 ¿Listo para ejecutar este plan?</h4>
+      <p>El Coach IA te guiará tarea por tarea, resolverá tus dudas y se adaptará a tu ritmo.</p>
+    </div>
+    <button class="plan-cta-btn" onclick="abrirChat()">
+      🤖 Ejecutar Plan — Coach IA
+    </button>
+  </div>`;
+
+  body.innerHTML=html;
+  body.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// ── CHAT COACH ──
+function abrirChat(){
+  const chat=document.getElementById('implChat');
+  chat.classList.add('visible');
+  chat.scrollIntoView({behavior:'smooth',block:'start'});
+  if(chatStarted)return;
+  chatStarted=true;
+
+  const planResumen=Object.values(allResults).map(({skill,text})=>`=== ${skill.name} ===\n${text}`).join('\n\n');
+
+  window._coachSystem=`Eres un coach de implementación de negocios con IA. Tu trabajo es guiar al dueño paso a paso para ejecutar su plan, de forma simple y práctica.
+
+NEGOCIO: ${biz.negocio}
+EMPLEADOS: ${biz.empleados}
+OBJETIVO: ${biz.objetivo}
+NIVEL DIGITAL: ${biz.digital}
+${biz.ctx?'CONTEXTO: '+biz.ctx:''}
+
+PLAN COMPLETO GENERADO:
+${planResumen}
+
+REGLAS ESTRICTAS:
+1. Habla como un amigo que sabe de tecnología. Simple, directo, sin tecnicismos.
+2. UNA sola tarea a la vez. Nunca des dos tareas en el mismo mensaje.
+3. Antes de cada tarea, haz UNA pregunta corta para entender la situación actual.
+4. Después de dar la tarea, termina con: "Cuando termines, escribe LISTO y continuamos."
+5. Si el usuario dice LISTO o listo, felicítalo brevemente y pasa a la siguiente tarea.
+6. Si tiene una duda, resuélvela en máximo 3 líneas y vuelve a la tarea.
+7. Sigue el orden lógico del plan: primero lo más fácil e importante.
+8. Cada tarea debe tener máximo 3 pasos numerados, claros y accionables.
+9. Si algo es complicado, ofrece una versión más simple.
+10. Usa emojis ocasionalmente para hacer la conversación más amigable.
+
+FORMATO DE RESPUESTA:
+[Saludo o reconocimiento — 1 línea]
+[Pregunta o contexto — 1-2 líneas]
+📋 TAREA:
+1. [paso]
+2. [paso]
+3. [paso si aplica]
+Cuando termines, escribe LISTO y continuamos. 👍`;
+
+  chatHistory=[{role:'user',content:'Hola, quiero implementar mi plan. Guíame paso a paso de forma simple.'}];
+  llamarCoach();
+}
+
+function addMsg(role,html){
+  const msgs=document.getElementById('chatMsgs');
+  const div=document.createElement('div');
+  div.className='cmsg '+role;
+  div.innerHTML=`<div class="cav">${role==='agent'?'🤖':'👤'}</div><div class="cbub">${html}</div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+function addTyping(){
+  const msgs=document.getElementById('chatMsgs');
+  const div=document.createElement('div');
+  div.className='cmsg agent';div.id='typing-ind';
+  div.innerHTML=`<div class="cav">🤖</div><div class="typing-bub"><span></span><span></span><span></span></div>`;
+  msgs.appendChild(div);msgs.scrollTop=msgs.scrollHeight;
+}
+
+function removeTyping(){const t=document.getElementById('typing-ind');if(t)t.remove();}
+
+function formatMsg(text){
+  let html=esc(text);
+  html=html.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
+  if(html.includes('📋 TAREA:') || /\n1\./m.test(text)){
+    const parts=html.split(/(📋 TAREA:|📋TAREA:)/);
+    if(parts.length>1){
+      const before=parts[0];
+      const taskContent=parts.slice(2).join('').replace(/\n/g,'<br/>');
+      return before.replace(/\n/g,'<br/>')+`<div class="tarea-box"><div class="tarea-label">📋 Tarea</div><div class="tarea-content">${taskContent}</div></div>`;
+    }
+  }
+  return html.replace(/\n/g,'<br/>');
+}
+
+async function llamarCoach(){
+  addTyping();
+  document.getElementById('chatBtn').disabled=true;
+  try{
+    const res=await fetch('http://localhost:3001/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({system:window._coachSystem,messages:chatHistory})});
+    const data=await res.json();
+    const text=(data.content||[]).map(c=>c.text||'').join('');
+    if(!text)throw new Error('Sin respuesta');
+    removeTyping();
+    chatHistory.push({role:'assistant',content:text});
+    addMsg('agent',formatMsg(text));
+  }catch(e){
+    removeTyping();
+    addMsg('agent','❌ Error de conexión. Verifica que el servidor esté corriendo e intenta de nuevo.');
+  }
+  document.getElementById('chatBtn').disabled=false;
+  document.getElementById('chatInp').focus();
+}
+
+async function enviarMsg(){
+  const inp=document.getElementById('chatInp');
+  const msg=inp.value.trim();
+  if(!msg)return;
+  inp.value='';
+  addMsg('user',esc(msg));
+  chatHistory.push({role:'user',content:msg});
+  await llamarCoach();
+}
+
+// ── UTILS ──
+function copiarTodo(){
+  const lines=[`AI IMPLEMENTATION OS — Plan Completo\n${'═'.repeat(50)}\n`,`Negocio: ${biz.negocio} | Empleados: ${biz.empleados}`,`Objetivo: ${biz.objetivo} | Nivel digital: ${biz.digital}`,biz.ctx?`Contexto: ${biz.ctx}`:'',`\n${'═'.repeat(50)}`];
+  Object.values(allResults).forEach(({skill,text})=>{lines.push(`\n\n${skill.icon} ${skill.name.toUpperCase()}\n${'─'.repeat(40)}\n${text}`);});
+  navigator.clipboard.writeText(lines.join('\n')).then(()=>{const btn=document.getElementById('copyBtn');btn.textContent='✓ Copiado';setTimeout(()=>btn.textContent='📋 Copiar todo',2000);});
+}
+
+function descargarPDF(){
+  const items=Object.values(allResults).map(({skill,text})=>`<div style="margin-bottom:28px;padding:18px;border:1px solid #ddd;border-radius:8px"><h2 style="font-family:sans-serif;color:#222;margin-bottom:10px;font-size:16px">${skill.icon} ${skill.name}</h2><pre style="white-space:pre-wrap;font-size:12.5px;line-height:1.8;color:#333;font-family:sans-serif;margin:0">${esc(text)}</pre></div>`).join('');
+  const w=window.open('','_blank');
+  w.document.write(`<!DOCTYPE html><html><head><title>Plan IA — ${esc(biz.negocio)}</title><style>body{max-width:800px;margin:40px auto;padding:0 20px;font-family:sans-serif}@media print{body{margin:20px}}</style></head><body><h1 style="color:#111;margin-bottom:8px">AI Implementation OS</h1><p style="color:#666;margin-bottom:24px;font-size:14px"><strong>Negocio:</strong> ${esc(biz.negocio)} &nbsp;|&nbsp;<strong>Empleados:</strong> ${esc(biz.empleados)} &nbsp;|&nbsp;<strong>Objetivo:</strong> ${esc(biz.objetivo)}</p>${items}<script>window.onload=()=>window.print()<\/script></body></html>`);
+  w.document.close();
+}
+
+function reiniciar(){
+  document.getElementById('negocio').value='';ctxEl.value='';ccEl.textContent='0 / 500';
+  ['pipeline','results'].forEach(id=>document.getElementById(id).classList.remove('visible'));
+  document.getElementById('abar').classList.remove('visible');
+  document.getElementById('implPlan').classList.remove('visible');
+  document.getElementById('implChat').classList.remove('visible');
+  document.getElementById('results').innerHTML='';document.getElementById('ptrack').innerHTML='';
+  document.getElementById('chatMsgs').innerHTML='';document.getElementById('ipBody').innerHTML='';
+  chatHistory=[];chatStarted=false;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')iniciar();});
+</script>
+</body>
+</html>
