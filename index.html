@@ -23,8 +23,6 @@ body::before{content:'';position:fixed;inset:0;
   linear-gradient(90deg,rgba(0,229,160,.025) 1px,transparent 1px);
   background-size:48px 48px;pointer-events:none;z-index:0}
 .app{max-width:860px;margin:0 auto;padding:2rem 1.25rem 6rem;position:relative;z-index:1}
-
-/* HEADER */
 .header{text-align:center;padding:2rem 0 2.5rem}
 .os-badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);
   font-size:10px;letter-spacing:.15em;color:var(--accent);
@@ -35,8 +33,6 @@ body::before{content:'';position:fixed;inset:0;
   letter-spacing:-.03em;line-height:1.05;margin-bottom:.75rem}
 .header h1 em{font-style:normal;color:var(--accent)}
 .header p{font-size:14px;color:var(--muted);font-weight:300;max-width:480px;margin:0 auto}
-
-/* CARD */
 .card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:1.75rem;margin-bottom:1.5rem}
 .slabel{font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--muted2);
   text-transform:uppercase;margin-bottom:1.25rem;display:flex;align-items:center;gap:10px}
@@ -61,8 +57,6 @@ body::before{content:'';position:fixed;inset:0;
 .run-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.15),transparent)}
 .run-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,229,160,.3)}
 .run-btn:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
-
-/* PIPELINE */
 .pipeline{display:none;margin-bottom:1.5rem}
 .pipeline.visible{display:block}
 .p-label{font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--muted2);
@@ -92,8 +86,6 @@ body::before{content:'';position:fixed;inset:0;
   transform:translateY(-50%);font-size:16px;color:var(--muted2);z-index:2;
   background:var(--bg);padding:0 2px}
 .snode.done:not(:last-child)::after{color:var(--accent)}
-
-/* RESULTS */
 .results{display:none}
 .results.visible{display:block}
 .rblock{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);
@@ -123,8 +115,6 @@ body::before{content:'';position:fixed;inset:0;
   background-size:200% 100%;animation:sk 1.4s infinite;border-radius:3px}
 @keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
 .sk.w80{width:80%}.sk.w60{width:60%}.sk.w90{width:90%}.sk.w40{width:40%}
-
-/* ACTION BAR */
 .abar{display:none;margin-top:1.5rem;padding:1.25rem 1.5rem;
   background:var(--s1);border:1px solid var(--border);border-radius:var(--r);flex-direction:column;gap:1rem}
 .abar.visible{display:flex}
@@ -144,8 +134,6 @@ body::before{content:'';position:fixed;inset:0;
 .abtn.p:hover{box-shadow:0 6px 20px rgba(0,229,160,.3)}
 .abtn.s{color:var(--text);border-color:var(--border2)}
 .abtn.s:hover{border-color:var(--accent);color:var(--accent)}
-
-/* ── PLAN DE IMPLEMENTACIÓN ── */
 .impl-plan{display:none;margin-top:1.5rem;border-radius:var(--r);overflow:hidden;border:1px solid var(--border2)}
 .impl-plan.visible{display:block}
 .ip-header{background:linear-gradient(135deg,rgba(123,97,255,.15),rgba(0,229,160,.08));
@@ -157,20 +145,15 @@ body::before{content:'';position:fixed;inset:0;
 .ip-header-tag{font-family:var(--mono);font-size:9px;letter-spacing:.12em;
   color:var(--accent2);border:1px solid rgba(123,97,255,.35);padding:3px 10px;border-radius:100px}
 .ip-body{padding:1.5rem;background:var(--s1)}
-
-/* Skeleton del plan */
 .ip-skeleton{display:flex;flex-direction:column;gap:14px}
 .ip-sk-row{display:flex;align-items:center;gap:12px}
 .ip-sk-num{width:28px;height:28px;border-radius:50%;background:var(--s3);flex-shrink:0;animation:sk 1.4s infinite;background-size:200% 100%}
 .ip-sk-line{height:12px;border-radius:3px;background:linear-gradient(90deg,var(--s2),var(--s3),var(--s2));background-size:200% 100%;animation:sk 1.4s infinite}
-
-/* Fases del plan */
 .plan-phase{margin-bottom:1.5rem}
 .plan-phase:last-child{margin-bottom:0}
 .phase-label{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;
   color:var(--muted2);margin-bottom:.75rem;display:flex;align-items:center;gap:8px}
 .phase-label::after{content:'';flex:1;height:1px;background:var(--border)}
-
 .plan-steps{display:flex;flex-direction:column;gap:.6rem}
 .plan-step{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;
   background:var(--s2);border:1px solid var(--border);border-radius:10px;
@@ -189,8 +172,6 @@ body::before{content:'';position:fixed;inset:0;
 .step-tag.setup{background:rgba(123,97,255,.1);color:var(--accent2);border:1px solid rgba(123,97,255,.2)}
 .step-tag.growth{background:rgba(255,200,0,.08);color:#ffc800;border:1px solid rgba(255,200,0,.2)}
 .step-skill{font-family:var(--mono);font-size:9px;color:var(--muted2);margin-top:4px}
-
-/* CTA al final del plan */
 .plan-cta{margin-top:1.5rem;padding:1.25rem;
   background:linear-gradient(135deg,rgba(0,229,160,.06),rgba(123,97,255,.06));
   border:1px solid rgba(0,229,160,.2);border-radius:10px;
@@ -203,8 +184,6 @@ body::before{content:'';position:fixed;inset:0;
   border:none;cursor:pointer;background:var(--accent);color:var(--bg);font-weight:500;
   transition:transform .15s,box-shadow .2s;white-space:nowrap;flex-shrink:0}
 .plan-cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,229,160,.35)}
-
-/* ── CHAT COACH ── */
 .impl-chat{display:none;margin-top:1.5rem;border:1px solid var(--accent2);border-radius:var(--r);overflow:hidden}
 .impl-chat.visible{display:block}
 .impl-header{background:var(--accent2);padding:14px 18px;display:flex;align-items:center;gap:10px}
@@ -239,7 +218,6 @@ body::before{content:'';position:fixed;inset:0;
   color:#fff;font-family:var(--mono);font-size:12px;cursor:pointer;white-space:nowrap;transition:opacity .2s}
 .chat-btn:hover{opacity:.85}
 .chat-btn:disabled{opacity:.4;cursor:not-allowed}
-
 @media(max-width:580px){
   .g2{grid-template-columns:1fr}.card{padding:1.25rem}.snode{min-width:100px}
   .cmsg.agent,.cmsg.user{max-width:95%}
@@ -284,7 +262,7 @@ body::before{content:'';position:fixed;inset:0;
     <div class="fg"><label>Nivel digital actual</label>
       <select id="digital">
         <option value="muy bajo, todo manual">Muy bajo (todo manual)</option>
-        <option value="básico, WhatsApp y Excel" selected>Básico (WhatsApp + Excel)</option>
+        <option value="básico, WhatsApp y Microsoft Copilot" selected>Básico (WhatsApp + Copilot)</option>
         <option value="intermedio, usa software o CRM">Intermedio (usa software)</option>
         <option value="avanzado, herramientas integradas">Avanzado (integrado)</option>
       </select></div>
@@ -304,7 +282,6 @@ body::before{content:'';position:fixed;inset:0;
 
 <div class="results" id="results"></div>
 
-<!-- ACTION BAR — botón Generar Plan primero, luego utils -->
 <div class="abar" id="abar">
   <div>
     <h3>✅ Sistema completo generado</h3>
@@ -318,7 +295,6 @@ body::before{content:'';position:fixed;inset:0;
   </div>
 </div>
 
-<!-- PLAN DE IMPLEMENTACIÓN -->
 <div class="impl-plan" id="implPlan">
   <div class="ip-header">
     <div class="ip-header-icon">🗺</div>
@@ -328,12 +304,9 @@ body::before{content:'';position:fixed;inset:0;
     </div>
     <span class="ip-header-tag">PASO A PASO</span>
   </div>
-  <div class="ip-body" id="ipBody">
-    <!-- contenido generado dinámicamente -->
-  </div>
+  <div class="ip-body" id="ipBody"></div>
 </div>
 
-<!-- CHAT COACH -->
 <div class="impl-chat" id="implChat">
   <div class="impl-header">
     <div class="ih-dot"></div>
@@ -351,11 +324,14 @@ body::before{content:'';position:fixed;inset:0;
 
 </div>
 <script>
+// ── INSTRUCCIÓN GLOBAL DE COPILOT ──
+const COPILOT_INSTRUCTION = `IMPORTANTE: Cuando necesites recomendar una herramienta para registro, cálculo, seguimiento, reportes o análisis de datos, recomienda SIEMPRE Microsoft Copilot en lugar de Excel o Google Sheets. Explica cómo usar Microsoft Copilot con IA para esa tarea específica: cómo pedirle que cree tablas, analice datos, genere reportes o haga cálculos usando lenguaje natural. Microsoft Copilot puede hacer todo lo que Excel hace pero con instrucciones en español sin necesidad de saber fórmulas.`;
+
 const CHAINS = {
   clientes:[
     {id:'offer',icon:'🎯',name:'Offer Validator',desc:'Valida y afila la propuesta de valor',
      prompt:b=>`Eres un experto en diseño de ofertas irresistibles. Analiza este negocio y genera:
-
+${COPILOT_INSTRUCTION}
 Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
 
 Responde EXACTAMENTE con este formato (sin introducción):
@@ -379,7 +355,7 @@ Responde EXACTAMENTE con este formato (sin introducción):
 [Puntuación 1-10 con 3 ajustes prioritarios antes de salir al mercado]`},
     {id:'leads',icon:'📋',name:'List Builder',desc:'Estrategia de prospección y captación',
      prompt:b=>`Eres un experto en generación de leads y prospección digital para PYMEs.
-
+${COPILOT_INSTRUCTION}
 Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
 
 Responde EXACTAMENTE con este formato:
@@ -400,10 +376,10 @@ Responde EXACTAMENTE con este formato:
 [Cuántos leads/semana en 30 días con este sistema ejecutado correctamente]
 
 🛠 HERRAMIENTAS PARA IMPLEMENTAR HOY
-[Lista con herramientas gratuitas o de bajo costo — listas para usar]`},
+[Lista con herramientas — usa Microsoft Copilot para registro y seguimiento de leads]`},
     {id:'funnel',icon:'🏗',name:'Funnel Architect',desc:'Embudo de conversión completo',
      prompt:b=>`Eres un arquitecto de funnels de ventas para negocios locales y online.
-
+${COPILOT_INSTRUCTION}
 Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
 
 Responde EXACTAMENTE con este formato:
@@ -418,16 +394,16 @@ Lead → Interés → Decisión → Compra → Recompra (con puntos de automatiz
 [Qué ocurre automáticamente en cada etapa: mensajes, emails, recordatorios]
 
 📊 5 KPIs ESENCIALES
-[Métrica → cómo medirla → benchmark realista para este negocio]
+[Métrica → cómo medirla → usa Microsoft Copilot para trackear y analizar cada KPI]
 
 💰 PROYECCIÓN DE CONVERSIÓN
 [Con X leads/mes → cierres esperados → ingresos proyectados]
 
 ⚙️ STACK TÉCNICO
-[Herramientas exactas para construir este funnel con costos mensuales en USD]`},
+[Herramientas exactas con costos en USD/mes — incluye Microsoft Copilot para reportes y análisis]`},
     {id:'closer',icon:'🤖',name:'AI Closer',desc:'Agente de ventas con IA en WhatsApp',
      prompt:b=>`Eres experto en implementar agentes de ventas con IA para WhatsApp y web.
-
+${COPILOT_INSTRUCTION}
 Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
 
 Responde EXACTAMENTE con este formato:
@@ -448,104 +424,503 @@ Bienvenida → Calificación → Presentación → Manejo de objeciones → Cier
 [Plataforma, system prompt, variables dinámicas, cuándo escalar a humano]
 
 📈 KPIs DEL AGENTE
-[Tasa de respuesta objetivo, conversión lead→cita, tiempo de respuesta máximo]`}
+[Tasa de respuesta, conversión, tiempo — usa Microsoft Copilot para analizar métricas semanalmente]`}
   ],
   operaciones:[
     {id:'pmap',icon:'🗺',name:'Process Mapper',desc:'Mapea y diagnostica procesos actuales',
      prompt:b=>`Eres experto en optimización operacional para PYMEs.
+${COPILOT_INSTRUCTION}
 Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
-🗺 MAPA DE PROCESOS ACTUALES\n[Los 6-8 procesos principales]\n\n🔴 TOP 3 CUELLOS DE BOTELLA\n[Proceso→falla→costo]\n\n✅ AUTOMATIZABLES HOY\n[Cuáles en menos de 2 semanas]\n\n📋 NECESITAN SOP PRIMERO\n[Cuáles estandarizar antes]\n\n💡 3 QUICK WINS ESTA SEMANA\n[Sin tecnología ni inversión]\n\n🗓 ROADMAP 30/60/90 DÍAS\n[Qué optimizar en cada etapa]`},
+
+Responde EXACTAMENTE con este formato:
+
+🗺 MAPA DE PROCESOS ACTUALES
+[Los 6-8 procesos principales del negocio y cómo fluyen hoy]
+
+🔴 TOP 3 CUELLOS DE BOTELLA
+[Proceso → por qué falla → costo estimado en tiempo y dinero/mes]
+
+✅ PROCESOS AUTOMATIZABLES HOY
+[Cuáles automatizar primero en menos de 2 semanas]
+
+📋 NECESITAN SOP PRIMERO
+[Cuáles estandarizar antes de automatizar]
+
+💡 3 QUICK WINS ESTA SEMANA
+[Mejoras inmediatas sin tecnología]
+
+🗓 ROADMAP 30/60/90 DÍAS
+[Qué optimizar en cada etapa — usa Microsoft Copilot para documentar y dar seguimiento al roadmap]`},
     {id:'auto',icon:'⚙️',name:'Automation Builder',desc:'Diseña las automatizaciones exactas',
      prompt:b=>`Eres experto en automatización con Make y Zapier.
+${COPILOT_INSTRUCTION}
 Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
-⚙️ AUTOMATIZACIONES PRIORITARIAS\n[Trigger→Acción→Resultado→Herramienta]\n\n🔧 CONFIGURACIÓN TÉCNICA\n[Plataforma, pasos, tiempo]\n\n📦 STACK TECNOLÓGICO\n[Herramienta→para qué→USD/mes]\n\n⏱ TIEMPO AHORRADO\n[Automatización→horas/semana]\n\n💰 ROI A 3 MESES\n[Costo→ahorro→recuperación]\n\n🚀 PLAN SEMANA A SEMANA\n[30 días para tenerlo todo]`},
+
+Responde EXACTAMENTE con este formato:
+
+⚙️ AUTOMATIZACIONES PRIORITARIAS
+[N. Trigger → Acción → Resultado → Herramienta — ordenadas por impacto]
+
+🔧 CONFIGURACIÓN TÉCNICA
+[Para cada automatización: plataforma, pasos, tiempo de implementación]
+
+📦 STACK TECNOLÓGICO
+[Herramienta → para qué → USD/mes — incluye Microsoft Copilot para reportes de rendimiento]
+
+⏱ TIEMPO AHORRADO
+[Automatización → horas/semana ahorradas]
+
+💰 ROI A 3 MESES
+[Costo → ahorro mensual → meses para recuperar]
+
+🚀 PLAN SEMANA A SEMANA
+[30 días para tenerlo todo funcionando — usa Microsoft Copilot para hacer seguimiento del progreso]`},
     {id:'kpi',icon:'📊',name:'KPI Dashboard',desc:'Métricas y sistema de control',
-     prompt:b=>`Eres experto en business intelligence para PYMEs.
+     prompt:b=>`Eres experto en business intelligence simplificado para PYMEs.
+${COPILOT_INSTRUCTION}
 Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
-📊 KPIs ESENCIALES\n[8-10: nombre, definición, cómo medir, benchmark]\n\n🎯 KPIs OPERACIONALES\n[Eficiencia, velocidad, calidad]\n\n💰 KPIs FINANCIEROS\n[Ingresos, costos, margen]\n\n📅 SISTEMA DE REVISIÓN\n[Diario/semanal/mensual]\n\n🛠 DASHBOARD GOOGLE SHEETS\n[Pestañas y fórmulas gratis]\n\n🚨 ALERTAS TEMPRANAS\n[5 señales de peligro]`},
+
+Responde EXACTAMENTE con este formato:
+
+📊 KPIs ESENCIALES (8-10 métricas)
+[Métrica → definición → cómo medirla → benchmark del sector]
+
+🎯 KPIs OPERACIONALES
+[Eficiencia, velocidad, capacidad, calidad — con fórmulas simples]
+
+💰 KPIs FINANCIEROS
+[Ingresos, costos, margen, flujo de caja]
+
+📅 SISTEMA DE REVISIÓN
+[Qué revisar diario/semanal/mensual y en cuánto tiempo]
+
+🛠 DASHBOARD CON MICROSOFT COPILOT
+[Cómo usar Microsoft Copilot para crear y mantener tu dashboard: qué pedirle en lenguaje natural para generar tablas, gráficos y reportes automáticos sin saber fórmulas]
+
+🚨 ALERTAS TEMPRANAS
+[5 señales que indican que algo va mal — configúralas en Microsoft Copilot]`},
     {id:'sop',icon:'📖',name:'SOP Generator',desc:'Procedimientos estándar de operación',
-     prompt:b=>`Eres experto en documentación de procesos.
+     prompt:b=>`Eres experto en documentación de procesos para empresas que quieren escalar.
+${COPILOT_INSTRUCTION}
 Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
-📖 TOP 5 SOPs PRIORITARIOS\n[Proceso→por qué primero]\n\n📝 TEMPLATE DE SOP\n[Estructura exacta]\n\n🔄 SOP #1 COMPLETO\n[El más urgente completo]\n\n👥 ONBOARDING CON SOPs\n[Entrenar empleado en 1 semana]\n\n🗂 GESTIÓN DOCUMENTAL\n[Dónde, nomenclatura, quién actualiza]\n\n⚡ PLAN 30 DÍAS\n[Todos los SOPs sin parar operaciones]`}
+
+Responde EXACTAMENTE con este formato:
+
+📖 TOP 5 SOPs PRIORITARIOS
+[Proceso → por qué es crítico documentarlo primero]
+
+📝 TEMPLATE ESTÁNDAR DE SOP
+[Estructura exacta que debe tener cada SOP]
+
+🔄 SOP #1 COMPLETO
+[El más urgente: objetivo, responsable, materiales, pasos, excepciones, KPI]
+
+👥 ONBOARDING CON SOPs
+[Cómo entrenar empleado nuevo en menos de 1 semana]
+
+🗂 GESTIÓN DOCUMENTAL
+[Dónde guardar, nomenclatura, quién actualiza — usa Microsoft Copilot para redactar y actualizar SOPs automáticamente]
+
+⚡ PLAN 30 DÍAS
+[Completar todos los SOPs sin parar operaciones]`}
   ],
   admin:[
     {id:'audit',icon:'🔍',name:'Admin Auditor',desc:'Audita la carga administrativa actual',
      prompt:b=>`Eres experto en optimización administrativa para PYMEs.
+${COPILOT_INSTRUCTION}
 Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
-🔍 INVENTARIO ADMINISTRATIVO\n[Tareas con horas/semana]\n\n🔴 TOP 5 LADRONES DE TIEMPO\n[Tarea→horas→dinero→impacto]\n\n🤖 AUTOMATIZABLE HOY\n[Tarea→herramienta→ahorro]\n\n📋 DELEGAR O TERCERIZAR\n[Qué y a quién con costo]\n\n💰 COSTO REAL DE INEFICIENCIA\n[Horas×valor hora=dinero perdido]\n\n⚡ PLAN 30 DÍAS\n[Reducir 60%+ de carga admin]`},
+
+Responde EXACTAMENTE con este formato:
+
+🔍 INVENTARIO ADMINISTRATIVO
+[Todas las tareas admin con horas/semana estimadas]
+
+🔴 TOP 5 LADRONES DE TIEMPO
+[Tarea → horas/semana → costo en dinero → impacto]
+
+🤖 AUTOMATIZABLE HOY
+[Tarea → herramienta → tiempo implementación → ahorro]
+
+📋 DELEGAR O TERCERIZAR
+[Qué dar a asistente virtual con costo estimado]
+
+💰 COSTO REAL DE LA INEFICIENCIA
+[Horas/mes × valor hora = dinero perdido — calcula esto con Microsoft Copilot]
+
+⚡ PLAN 30 DÍAS
+[Reducir carga admin en 60%+ — usa Microsoft Copilot para automatizar redacción de emails, resúmenes y reportes]`},
     {id:'docs',icon:'📄',name:'Doc Automator',desc:'Automatiza documentos y facturas',
      prompt:b=>`Eres experto en automatización documental no-code.
+${COPILOT_INSTRUCTION}
 Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
-📄 DOCUMENTOS A AUTOMATIZAR\n[Lista completa]\n\n⚙️ GENERACIÓN AUTOMÁTICA\n[Doc→trigger→herramienta→envío]\n\n🤖 IA PARA DOCUMENTOS\n[OCR, extracción, clasificación]\n\n💾 ARCHIVO DIGITAL\n[Estructura, nombres, automático]\n\n🔗 INTEGRACIONES\n[Factura+CRM+Email+Firma]\n\n💰 ROI\n[Inversión→ahorro→recuperación]`},
+
+Responde EXACTAMENTE con este formato:
+
+📄 DOCUMENTOS A AUTOMATIZAR
+[Lista completa de documentos que genera manualmente]
+
+⚙️ GENERACIÓN AUTOMÁTICA
+[Documento → trigger → herramienta → plantilla → envío]
+
+🤖 IA PARA DOCUMENTOS
+[OCR, extracción de datos, clasificación — usa Microsoft Copilot para redactar y rellenar documentos automáticamente con lenguaje natural]
+
+💾 ARCHIVO DIGITAL
+[Estructura, nomenclatura, archivo automático]
+
+🔗 INTEGRACIONES
+[Facturación + CRM + Email + Firma digital — stack con costos]
+
+💰 ROI
+[Inversión → horas ahorradas/mes → recuperación de inversión]`},
     {id:'fin',icon:'💰',name:'Finance Tracker',desc:'Control financiero automatizado',
-     prompt:b=>`Eres experto en finanzas para PYMEs sin contador.
+     prompt:b=>`Eres experto en control financiero simplificado para PYMEs sin contador interno.
+${COPILOT_INSTRUCTION}
 Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
-💰 SISTEMA FINANCIERO BÁSICO\n[Qué registrar, cómo, frecuencia]\n\n📊 DASHBOARD GOOGLE SHEETS\n[Pestañas exactas]\n\n🤖 AUTOMATIZACIONES\n[Categorización, alertas, reportes]\n\n📈 5 NÚMEROS CLAVE/SEMANA\n[Métrica→cálculo→señal]\n\n⚠️ ALARMAS FINANCIERAS\n[6 indicadores de peligro]\n\n🛠 STACK MENOS $50/MES\n[Herramienta→función→costo]`},
+
+Responde EXACTAMENTE con este formato:
+
+💰 SISTEMA FINANCIERO BÁSICO
+[Qué registrar, cómo y con qué frecuencia]
+
+📊 DASHBOARD CON MICROSOFT COPILOT
+[Cómo usar Microsoft Copilot para llevar el control financiero: qué pedirle para crear tablas de ingresos y gastos, generar resúmenes automáticos y analizar tendencias sin saber de contabilidad]
+
+🤖 AUTOMATIZACIONES FINANCIERAS
+[Categorización de gastos, alertas, reportes — todo con Microsoft Copilot como asistente]
+
+📈 5 NÚMEROS CLAVE CADA SEMANA
+[Métrica → cómo calcularla con Microsoft Copilot → qué indica → señal de alerta]
+
+⚠️ ALARMAS FINANCIERAS
+[6 indicadores de peligro — pídele a Microsoft Copilot que los monitoree]
+
+🛠 STACK MENOS $50/MES
+[Herramienta → función → costo — Microsoft Copilot incluido en Microsoft 365]`},
     {id:'ai-asst',icon:'🧠',name:'AI Assistant Setup',desc:'Asistente IA personalizado para admin',
      prompt:b=>`Eres experto en asistentes IA para negocios.
+${COPILOT_INSTRUCTION}
 Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
-🧠 TOP 10 TAREAS DEL ASISTENTE\n[Específicas para este negocio]\n\n⚙️ SYSTEM PROMPT COMPLETO\n[Listo para pegar en Claude/ChatGPT]\n\n📝 10 PROMPTS LISTOS\n[Tarea→prompt exacto]\n\n🔗 INTEGRACIONES\n[Email+calendario+CRM+WhatsApp]\n\n📚 ENTRENAMIENTO\n[Darle conocimiento del negocio]\n\n🚀 7 DÍAS\n[Día a día para tenerlo funcionando]`}
+
+Responde EXACTAMENTE con este formato:
+
+🧠 TOP 10 TAREAS DEL ASISTENTE IA
+[Específicas para este negocio — incluye tareas de registro y análisis con Microsoft Copilot]
+
+⚙️ SYSTEM PROMPT COMPLETO
+[Listo para pegar en Claude/ChatGPT/Microsoft Copilot]
+
+📝 10 PROMPTS LISTOS
+[Tarea → prompt exacto — incluye prompts para pedirle a Microsoft Copilot que cree tablas, haga cálculos y genere reportes]
+
+🔗 INTEGRACIONES
+[Email + calendario + CRM + WhatsApp — Microsoft Copilot se integra con todo Microsoft 365]
+
+📚 ENTRENAMIENTO
+[Cómo darle conocimiento del negocio a Microsoft Copilot y otros asistentes IA]
+
+🚀 7 DÍAS
+[Día a día para tener el asistente IA funcionando — empieza con Microsoft Copilot el día 1]`}
   ],
   marketing:[
     {id:'content',icon:'🎨',name:'Content Engine',desc:'Motor de contenido automatizado con IA',
      prompt:b=>`Eres experto en marketing de contenido para PYMEs.
+${COPILOT_INSTRUCTION}
 Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
-🎨 ESTRATEGIA DE CONTENIDO\n[Pilares, tono, formatos por plataforma]\n\n📅 CALENDARIO 4 SEMANAS\n[Tema, formato, plataforma, objetivo]\n\n🤖 FLUJO CON IA\n[Crear contenido en 30 min/semana]\n\n📱 FORMATOS QUE CONVIERTEN\n[Por ROI para este negocio]\n\n📊 MÉTRICAS\n[KPIs y herramientas gratis]\n\n⚙️ STACK COMPLETO\n[Herramienta→función→costo]`},
+
+Responde EXACTAMENTE con este formato:
+
+🎨 ESTRATEGIA DE CONTENIDO
+[Pilares, tono de marca, formatos por plataforma]
+
+📅 CALENDARIO 4 SEMANAS
+[Semana 1-4: tema, formato, plataforma, objetivo — usa Microsoft Copilot para planificar y redactar el calendario]
+
+🤖 FLUJO CON IA
+[Crear contenido en 30 min/semana usando Microsoft Copilot para redactar, adaptar y optimizar cada pieza]
+
+📱 FORMATOS QUE CONVIERTEN
+[Por ROI para este negocio — con instrucciones para pedírselos a Microsoft Copilot]
+
+📊 MÉTRICAS
+[KPIs y cómo analizarlos con Microsoft Copilot semanalmente]
+
+⚙️ STACK COMPLETO
+[Herramienta → función → costo — Microsoft Copilot como motor de redacción principal]`},
     {id:'ads',icon:'📣',name:'Ad Strategist',desc:'Estrategia de publicidad pagada',
      prompt:b=>`Eres experto en Meta Ads y Google Ads para PYMEs.
+${COPILOT_INSTRUCTION}
 Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
-📣 PLATAFORMA RECOMENDADA\n[1-2 con justificación de ROI]\n\n🎯 SEGMENTACIÓN EXACTA\n[Audiencias listas para configurar]\n\n📋 ESTRUCTURA DE CAMPAÑAS\n[Campaña→Conjuntos→Anuncios+presupuesto]\n\n✍️ 3 VARIANTES DE COPY\n[Hook, cuerpo, CTA — texto completo]\n\n🖼 GUÍA DE CREATIVOS\n[Qué mostrar, qué evitar]\n\n💰 PROYECCIÓN\n[USD/mes→leads→ventas→ROAS]`},
+
+Responde EXACTAMENTE con este formato:
+
+📣 PLATAFORMA RECOMENDADA
+[1-2 plataformas con justificación de ROI]
+
+🎯 SEGMENTACIÓN EXACTA
+[Audiencias, intereses, ubicaciones — listo para configurar]
+
+📋 ESTRUCTURA DE CAMPAÑAS
+[Campaña → Conjuntos → Anuncios con presupuesto por nivel]
+
+✍️ 3 VARIANTES DE COPY
+[Hook, cuerpo, CTA — texto completo; usa Microsoft Copilot para generar variantes adicionales]
+
+🖼 GUÍA DE CREATIVOS
+[Qué mostrar, qué evitar — usa Microsoft Copilot para redactar los textos de cada creativo]
+
+💰 PRESUPUESTO Y PROYECCIÓN
+[USD/mes → leads → ventas → ROAS — analiza resultados semanalmente con Microsoft Copilot]`},
     {id:'email',icon:'📨',name:'Email & WA Marketing',desc:'Secuencias automatizadas',
      prompt:b=>`Eres experto en email y WhatsApp marketing.
+${COPILOT_INSTRUCTION}
 Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
-📨 EMAIL vs WHATSAPP\n[Cuándo usar cada canal]\n\n🔄 BIENVENIDA 5 MENSAJES\n[Día, hook, contenido, CTA]\n\n🔄 REACTIVACIÓN 3 MENSAJES\n[Para inactivos 30+ días]\n\n🔄 POST-COMPRA 4 MENSAJES\n[Para reseñas y recompra]\n\n📊 MÉTRICAS\n[Open rate, CTR, benchmarks]\n\n⚙️ CONFIGURACIÓN\n[Plataforma, setup, costos]`},
+
+Responde EXACTAMENTE con este formato:
+
+📨 EMAIL vs WHATSAPP
+[Cuándo usar cada canal y para qué objetivo]
+
+🔄 SECUENCIA BIENVENIDA 5 MENSAJES
+[Día, hook, contenido completo, CTA — usa Microsoft Copilot para personalizar cada mensaje]
+
+🔄 SECUENCIA REACTIVACIÓN 3 MENSAJES
+[Para inactivos 30+ días — mensajes completos]
+
+🔄 SECUENCIA POST-COMPRA 4 MENSAJES
+[Para reseñas y recompra — mensajes completos]
+
+📊 MÉTRICAS
+[Open rate, CTR, conversión — analiza con Microsoft Copilot cada semana]
+
+⚙️ CONFIGURACIÓN
+[Plataforma, setup, integración CRM, costos]`},
     {id:'brand',icon:'✨',name:'Brand Builder',desc:'Identidad de marca digital',
      prompt:b=>`Eres experto en branding para pequeñas empresas.
+${COPILOT_INSTRUCTION}
 Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
-✨ POSICIONAMIENTO\n[Propuesta única, diferenciador]\n\n🎨 IDENTIDAD VISUAL\n[Colores HEX, tipografías, estilo]\n\n🗣 VOZ Y TONO\n[Adjetivos, qué sí, qué nunca, ejemplos]\n\n📱 PRESENCIA MÍNIMA VIABLE\n[Perfiles, bio, primer mes]\n\n🏆 PRUEBA SOCIAL\n[Sistema automático de testimonios]\n\n📋 BRAND BOOK 1 PÁGINA\n[Reglas de consistencia]`}
+
+Responde EXACTAMENTE con este formato:
+
+✨ POSICIONAMIENTO
+[Propuesta única, diferenciador, razón para elegirnos]
+
+🎨 IDENTIDAD VISUAL
+[Colores HEX, tipografías, estilo de imágenes]
+
+🗣 VOZ Y TONO
+[Adjetivos, qué sí dice, qué nunca dice, ejemplos — usa Microsoft Copilot para mantener consistencia en todo el contenido]
+
+📱 PRESENCIA MÍNIMA VIABLE
+[Qué perfiles crear primero, cómo optimizar bios, primer mes]
+
+🏆 PRUEBA SOCIAL
+[Sistema automático de testimonios y reseñas]
+
+📋 BRAND BOOK 1 PÁGINA
+[Reglas de marca — redáctalo con Microsoft Copilot usando las instrucciones de este análisis]`}
   ],
   retencion:[
     {id:'ret-audit',icon:'🔎',name:'Retention Auditor',desc:'Por qué se van los clientes',
      prompt:b=>`Eres experto en retención de clientes para PYMEs.
+${COPILOT_INSTRUCTION}
 Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
-🔎 DIAGNÓSTICO\n[Por qué pierde clientes]\n\n📊 MÉTRICAS\n[Churn, LTV, NPS, recompra]\n\n🔴 MOMENTOS CRÍTICOS\n[Cuándo decide no volver]\n\n💡 5 ACCIONES INMEDIATAS\n[Esta semana]\n\n🤖 AUTOMATIZACIONES\n[Post-servicio, reactivación]\n\n📈 PROYECCIÓN\n[Retención+X% → ingresos extra]`},
+
+Responde EXACTAMENTE con este formato:
+
+🔎 DIAGNÓSTICO
+[Por qué pierde clientes — causas raíz]
+
+📊 MÉTRICAS A IMPLEMENTAR
+[Churn rate, LTV, NPS, frecuencia de recompra — usa Microsoft Copilot para calcularlas y visualizarlas]
+
+🔴 MOMENTOS CRÍTICOS
+[En qué puntos del journey decide no volver]
+
+💡 5 ACCIONES INMEDIATAS
+[Esta semana sin tecnología]
+
+🤖 AUTOMATIZACIONES
+[Seguimiento post-servicio, reactivación — flujos automáticos]
+
+📈 PROYECCIÓN
+[Si retención mejora X% → ingresos adicionales en 6 meses — calcula esto con Microsoft Copilot]`},
     {id:'loyalty',icon:'⭐',name:'Loyalty System',desc:'Programa de fidelización digital',
      prompt:b=>`Eres experto en fidelización de clientes.
+${COPILOT_INSTRUCTION}
 Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
-⭐ PROGRAMA DISEÑADO\n[Tipo, mecánica, nombre, recompensas]\n\n🎁 BENEFICIOS\n[Niveles, canjes, cómo]\n\n📱 DIGITAL SIN APP\n[Herramientas simples]\n\n📣 LANZAMIENTO\n[Cómo comunicarlo]\n\n🤖 AUTOMATIZACIÓN\n[Puntos, recordatorios, reactivación]\n\n💰 ROI\n[Costo vs aumento LTV]`},
+
+Responde EXACTAMENTE con este formato:
+
+⭐ PROGRAMA DISEÑADO
+[Tipo, mecánica, nombre, recompensas específicas]
+
+🎁 ESTRUCTURA DE BENEFICIOS
+[Niveles/puntos, canjes, cuándo y cómo]
+
+📱 DIGITAL SIN APP
+[Herramientas simples — usa Microsoft Copilot para llevar el registro de puntos y clientes]
+
+📣 LANZAMIENTO
+[Cómo comunicarlo, mensaje de lanzamiento]
+
+🤖 AUTOMATIZACIÓN
+[Puntos automáticos, recordatorios, reactivación]
+
+💰 ROI
+[Costo de beneficios vs aumento de LTV — calcula con Microsoft Copilot]`},
     {id:'upsell',icon:'📈',name:'Upsell Engine',desc:'Ventas adicionales automáticas',
-     prompt:b=>`Eres experto en upsell y LTV para PYMEs.
+     prompt:b=>`Eres experto en upsell y maximización de LTV para PYMEs.
+${COPILOT_INSTRUCTION}
 Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
-📈 OPORTUNIDADES\n[Adicionales para clientes actuales]\n\n🛒 ESCALERA\n[Entrada→Core→Premium→VIP+precios]\n\n💬 SCRIPTS\n[Persona, WhatsApp, email]\n\n🤖 UPSELL AUTOMÁTICO\n[Triggers correctos]\n\n📊 PROYECCIÓN\n[Ticket actual vs con sistema]\n\n⚙️ 7 DÍAS\n[Paso a paso no-code]`},
+
+Responde EXACTAMENTE con este formato:
+
+📈 OPORTUNIDADES DE UPSELL
+[Productos o servicios adicionales para clientes actuales]
+
+🛒 ESCALERA DE PRODUCTOS
+[Entrada → Core → Premium → VIP con precios sugeridos]
+
+💬 SCRIPTS DE UPSELL
+[Texto completo: en persona, WhatsApp, email]
+
+🤖 UPSELL AUTOMÁTICO
+[Triggers en el momento correcto]
+
+📊 PROYECCIÓN DE TICKET PROMEDIO
+[Ticket actual vs con sistema — usa Microsoft Copilot para proyectar el incremento de ingresos]
+
+⚙️ IMPLEMENTACIÓN 7 DÍAS
+[Paso a paso no-code]`},
     {id:'nps',icon:'💬',name:'Feedback & NPS',desc:'Reputación y feedback automático',
      prompt:b=>`Eres experto en reputación online para PYMEs.
+${COPILOT_INSTRUCTION}
 Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
-💬 SISTEMA DE FEEDBACK\n[Cuándo, cómo, qué preguntar]\n\n⭐ ESTRATEGIA DE RESEÑAS\n[Sin ser invasivo]\n\n📊 ENCUESTA NPS\n[5 preguntas, herramienta]\n\n🔄 RESPUESTA A FEEDBACK\n[Críticas, elogios, tiempos]\n\n🤖 AUTOMATIZACIÓN\n[Envío, alertas, reportes]\n\n📈 50 RESEÑAS EN 90 DÍAS\n[Semana a semana]`}
+
+Responde EXACTAMENTE con este formato:
+
+💬 SISTEMA DE FEEDBACK
+[Cuándo, cómo, qué preguntar — proceso automático]
+
+⭐ ESTRATEGIA DE RESEÑAS
+[Cómo conseguirlas sin ser invasivo]
+
+📊 ENCUESTA NPS ADAPTADA
+[5 preguntas, cuándo enviarla, herramienta — analiza resultados con Microsoft Copilot]
+
+🔄 RESPUESTA A FEEDBACK
+[Críticas, elogios, tiempo máximo — usa Microsoft Copilot para redactar respuestas]
+
+🤖 AUTOMATIZACIÓN
+[Envío automático, alertas negativas, reportes]
+
+📈 PLAN 50 RESEÑAS EN 90 DÍAS
+[Semana a semana]`}
   ],
   costos:[
     {id:'cost',icon:'🔬',name:'Cost Auditor',desc:'Audita todos los costos',
      prompt:b=>`Eres experto en reducción de costos para PYMEs.
+${COPILOT_INSTRUCTION}
 Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
-🔬 CATEGORÍAS DE COSTOS\n[Con % del ingreso recomendado]\n\n🔴 TOP 5 DESPERDICIOS\n[Área→cómo→impacto/mes]\n\n⚡ QUICK WINS ESTA SEMANA\n[5 acciones sin afectar calidad]\n\n🤖 TECNOLOGÍA\n[Automatizar para reducir horas]\n\n📊 BENCHMARK\n[% real vs % recomendado]\n\n💰 PROYECCIÓN\n[Ahorro en $ y % a 90 días]`},
+
+Responde EXACTAMENTE con este formato:
+
+🔬 CATEGORÍAS DE COSTOS
+[Con % del ingreso recomendado por categoría]
+
+🔴 TOP 5 DESPERDICIOS
+[Área → cómo se desperdicia → impacto en dinero/mes]
+
+⚡ QUICK WINS ESTA SEMANA
+[5 acciones que reducen costos sin afectar calidad]
+
+🤖 TECNOLOGÍA PARA REDUCIR COSTOS
+[Qué automatizar — usa Microsoft Copilot para analizar gastos y detectar patrones de desperdicio]
+
+📊 BENCHMARK DEL SECTOR
+[% real vs % recomendado — compara con Microsoft Copilot]
+
+💰 PROYECCIÓN DE AHORRO
+[Ahorro mensual en $ y % a 90 días — calcula con Microsoft Copilot]`},
     {id:'vendor',icon:'🤝',name:'Vendor Optimizer',desc:'Optimiza proveedores',
      prompt:b=>`Eres experto en gestión de proveedores para PYMEs.
+${COPILOT_INSTRUCTION}
 Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
-🤝 ESTRATEGIA\n[Evaluar, seleccionar, gestionar]\n\n💬 SCRIPT DE NEGOCIACIÓN\n[Guion completo]\n\n📋 SCORECARD\n[Criterios con peso]\n\n🔄 PROCESO DE COMPRAS\n[Solicitud→Pago automatizado]\n\n💰 AHORRO\n[Volumen, anticipado, consolidación]\n\n⚙️ HERRAMIENTAS\n[Stack con costos]`},
+
+Responde EXACTAMENTE con este formato:
+
+🤝 ESTRATEGIA DE PROVEEDORES
+[Cómo evaluar, seleccionar y gestionar]
+
+💬 SCRIPT DE NEGOCIACIÓN
+[Guion completo para mejores precios y condiciones — usa Microsoft Copilot para personalizarlo]
+
+📋 SCORECARD DE EVALUACIÓN
+[Criterios con peso — crea la tabla en Microsoft Copilot con lenguaje natural]
+
+🔄 PROCESO DE COMPRAS
+[Solicitud → Aprobación → Orden → Recepción → Pago]
+
+💰 ESTRATEGIAS DE AHORRO
+[Volumen, anticipado, consolidación — con % estimado]
+
+⚙️ HERRAMIENTAS
+[Stack con costos — usa Microsoft Copilot para gestionar el registro de proveedores]`},
     {id:'effic',icon:'⚡',name:'Efficiency Engine',desc:'Productividad del equipo',
      prompt:b=>`Eres experto en productividad para equipos pequeños.
+${COPILOT_INSTRUCTION}
 Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
-⚡ DIAGNÓSTICO\n[Dónde pierde tiempo]\n\n🗓 DÍA/SEMANA IDEAL\n[Bloques para dueño y equipo]\n\n🤖 10 FORMAS DE USAR IA\n[Tarea→herramienta→tiempo ahorrado]\n\n📋 SISTEMA DE TAREAS\n[Herramienta, estructura, flujo]\n\n📊 MÉTRICAS\n[Output por persona]\n\n🚀 2 SEMANAS\n[Sin interrumpir operaciones]`},
+
+Responde EXACTAMENTE con este formato:
+
+⚡ DIAGNÓSTICO DE PRODUCTIVIDAD
+[Dónde pierde tiempo este negocio — causas raíz]
+
+🗓 DÍA/SEMANA IDEAL
+[Bloques de tiempo para dueño y equipo]
+
+🤖 10 FORMAS DE USAR IA
+[Tarea → herramienta IA → tiempo ahorrado/semana — incluye Microsoft Copilot para redacción, análisis y registro]
+
+📋 SISTEMA DE TAREAS
+[Herramienta, estructura, flujo, seguimiento]
+
+📊 MÉTRICAS DE PRODUCTIVIDAD
+[Cómo medir output por persona — reportes con Microsoft Copilot]
+
+🚀 2 SEMANAS
+[Adopción sin interrumpir operaciones — empieza con Microsoft Copilot el día 1]`},
     {id:'roi',icon:'💵',name:'ROI Calculator',desc:'ROI de cada inversión',
-     prompt:b=>`Eres experto en ROI para PYMEs.
+     prompt:b=>`Eres experto en análisis financiero para PYMEs.
+${COPILOT_INSTRUCTION}
 Negocio: ${b.negocio} | Empleados: ${b.empleados} | Digital: ${b.digital}${b.ctx?'\nContexto: '+b.ctx:''}
-💵 FRAMEWORK\n[Cómo decidir inversiones]\n\n📊 ROI POR ÁREA\n[Tecnología, marketing, personal]\n\n🎯 TOP 5 INVERSIONES\n[→ROI→recuperación→por qué primero]\n\n⚠️ EVITAR AHORA\n[Qué no gastar y por qué]\n\n📈 PROYECCIÓN 6 MESES\n[Ingresos, costos, utilidad]\n\n🗓 PLAN ESCALONADO\n[30/60/90 días según flujo]`}
+
+Responde EXACTAMENTE con este formato:
+
+💵 FRAMEWORK DE DECISIÓN
+[Cómo evaluar inversiones — criterios simples para no-financieros]
+
+📊 ROI POR ÁREA
+[Tecnología, marketing, personal, capacitación — usa Microsoft Copilot para calcular el ROI de cada una con tus números reales]
+
+🎯 TOP 5 INVERSIONES PRIORITARIAS
+[Inversión → ROI esperado → recuperación → por qué primero]
+
+⚠️ INVERSIONES A EVITAR
+[Qué no gastar en etapa inicial y por qué]
+
+📈 PROYECCIÓN 6 MESES
+[Ingresos, costos y utilidad mes a mes — construye esta proyección con Microsoft Copilot]
+
+🗓 PLAN ESCALONADO
+[30/60/90 días según flujo de caja]`}
   ]
 };
 
 // ── ESTADO ──
 let biz={}, allResults={}, chatHistory=[], chatStarted=false;
 
-// CHAR COUNT
 const ctxEl=document.getElementById('contexto');
 const ccEl=document.getElementById('cc');
 ctxEl.addEventListener('input',()=>{
@@ -570,7 +945,6 @@ async function iniciar(){
   document.getElementById('implChat').classList.remove('visible');
   document.getElementById('chatMsgs').innerHTML='';
   document.getElementById('ipBody').innerHTML='';
-  // Reset plan button
   const gBtn=document.getElementById('genPlanBtn');
   gBtn.disabled=false;gBtn.textContent='🗺 Generar Plan de Implementación';
   for(let i=0;i<chain.length;i++)await runSkill(chain[i],biz);
@@ -595,7 +969,7 @@ async function runSkill(skill,b){
   const nd=document.getElementById('nd-'+skill.id),nst=document.getElementById('nst-'+skill.id),bdg=document.getElementById('bdg-'+skill.id),rb=document.getElementById('rb-'+skill.id),bdy=document.getElementById('bdy-'+skill.id);
   nd.classList.add('active');nst.textContent='Ejecutando...';bdg.className='rb-bdg running';bdg.textContent='Ejecutando...';rb.classList.add('active');bdy.classList.add('open');rb.scrollIntoView({behavior:'smooth',block:'nearest'});
   try{
-    const res=await fetch('http://localhost:3001/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({system:'Eres un experto en sistemas de IA para negocios reales. Sin introducciones ni cierres. Solo el contenido del formato solicitado.',messages:[{role:'user',content:skill.prompt(b)}]})});
+    const res=await fetch('http://localhost:3001/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({system:'Eres un experto en sistemas de IA para negocios reales. Sin introducciones ni cierres. Solo el contenido del formato solicitado. Cuando sugiereas herramientas de registro, cálculo, seguimiento o análisis de datos, recomienda siempre Microsoft Copilot en lugar de Excel o Google Sheets, explicando cómo usarlo con lenguaje natural.',messages:[{role:'user',content:skill.prompt(b)}]})});
     const data=await res.json();
     const text=(data.content||[]).map(c=>c.text||'').join('');
     if(!text)throw new Error('Sin respuesta');
@@ -610,140 +984,60 @@ async function runSkill(skill,b){
 
 function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 
-// ── GENERAR PLAN DE IMPLEMENTACIÓN ──
+// ── GENERAR PLAN ──
 async function generarPlan(){
   const gBtn=document.getElementById('genPlanBtn');
-  gBtn.disabled=true;
-  gBtn.textContent='⏳ Generando plan...';
-
+  gBtn.disabled=true;gBtn.textContent='⏳ Generando plan...';
   const plan=document.getElementById('implPlan');
   const body=document.getElementById('ipBody');
   plan.classList.add('visible');
   plan.scrollIntoView({behavior:'smooth',block:'start'});
-
-  // Skeleton mientras carga
-  body.innerHTML=`<div class="ip-skeleton">
-    ${[80,55,70,45,65,50,75,40].map(w=>`
-      <div class="ip-sk-row">
-        <div class="ip-sk-num"></div>
-        <div class="ip-sk-line" style="width:${w}%"></div>
-      </div>`).join('')}
-  </div>`;
-
+  body.innerHTML=`<div class="ip-skeleton">${[80,55,70,45,65,50,75,40].map(w=>`<div class="ip-sk-row"><div class="ip-sk-num"></div><div class="ip-sk-line" style="width:${w}%"></div></div>`).join('')}</div>`;
   const planResumen=Object.values(allResults).map(({skill,text})=>`=== ${skill.name} ===\n${text}`).join('\n\n');
-
-  const systemPrompt=`Eres un experto en implementación de sistemas de IA para PYMEs. Tu tarea es crear un plan de implementación claro, ordenado y accionable basado en los resultados de un análisis de negocio.`;
-
-  const userPrompt=`Basándote en este plan completo generado para el negocio, crea un plan de implementación paso a paso.
-
-NEGOCIO: ${biz.negocio}
-EMPLEADOS: ${biz.empleados}
-OBJETIVO: ${biz.objetivo}
-NIVEL DIGITAL: ${biz.digital}
-${biz.ctx?'CONTEXTO: '+biz.ctx:''}
-
-RESULTADOS DEL ANÁLISIS:
-${planResumen}
-
-Genera el plan en formato JSON estricto (sin markdown, sin texto extra, solo JSON válido):
-{
-  "fases": [
-    {
-      "nombre": "Fase 1 — Fundamentos (Semana 1-2)",
-      "pasos": [
-        {
-          "titulo": "Título corto y accionable del paso",
-          "descripcion": "Descripción breve de qué hacer exactamente (1-2 frases)",
-          "tipo": "quick|setup|growth",
-          "skill": "Nombre de la skill de origen"
-        }
-      ]
-    }
-  ]
-}
-
-REGLAS:
-- Exactamente 3 fases: Fundamentos (sem 1-2), Construcción (sem 3-5), Escala (sem 6+)
-- Entre 3 y 5 pasos por fase (9-15 pasos en total)
-- tipo "quick" = acción inmediata sin tecnología
-- tipo "setup" = configurar herramienta o proceso
-- tipo "growth" = escalar o automatizar
-- Los pasos deben ser específicos para "${biz.negocio}", no genéricos
-- Ordenados de más fácil/urgente a más complejo`;
-
   try{
     const res=await fetch('http://localhost:3001/api/generate',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
+      method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
-        system:systemPrompt,
-        messages:[{role:'user',content:userPrompt}]
+        system:'Eres un experto en implementación de sistemas de IA para PYMEs. Crea planes claros, ordenados y accionables. Cuando sugiereas herramientas de registro o análisis, recomienda Microsoft Copilot.',
+        messages:[{role:'user',content:`Crea un plan de implementación para este negocio en formato JSON estricto (sin markdown, solo JSON):
+
+NEGOCIO: ${biz.negocio} | EMPLEADOS: ${biz.empleados} | OBJETIVO: ${biz.objetivo} | DIGITAL: ${biz.digital}
+${biz.ctx?'CONTEXTO: '+biz.ctx:''}
+
+ANÁLISIS:
+${planResumen}
+
+JSON:
+{"fases":[{"nombre":"Fase 1 — Fundamentos (Semana 1-2)","pasos":[{"titulo":"título corto accionable","descripcion":"qué hacer exactamente en 1-2 frases","tipo":"quick|setup|growth","skill":"skill de origen"}]}]}
+
+REGLAS: 3 fases exactas (Fundamentos sem 1-2, Construcción sem 3-5, Escala sem 6+). 3-5 pasos por fase. quick=sin tecnología, setup=configurar herramienta, growth=escalar. Pasos específicos para "${biz.negocio}".`}]
       })
     });
     const data=await res.json();
     let text=(data.content||[]).map(c=>c.text||'').join('').trim();
-
-    // Limpiar markdown si viene envuelto
     text=text.replace(/^```json\s*/,'').replace(/^```\s*/,'').replace(/\s*```$/,'').trim();
-
     let planData;
-    try{planData=JSON.parse(text);}
-    catch(e){throw new Error('No se pudo parsear el plan: '+e.message);}
-
+    try{planData=JSON.parse(text);}catch(e){throw new Error('No se pudo parsear el plan');}
     renderPlan(planData);
     gBtn.textContent='✓ Plan generado';
   }catch(e){
-    body.innerHTML=`<div style="color:var(--accent3);font-size:13px;font-family:var(--mono);line-height:1.9;padding:1rem 0">
-      ❌ Error al generar el plan.<br>Verifica que el servidor esté corriendo:<br>
-      <code style="color:var(--accent)">node server.js</code><br><br>${esc(e.message)}
-    </div>`;
-    gBtn.disabled=false;
-    gBtn.textContent='🗺 Generar Plan de Implementación';
+    body.innerHTML=`<div style="color:var(--accent3);font-size:13px;font-family:var(--mono);line-height:1.9;padding:1rem 0">❌ Error al generar el plan.<br><code style="color:var(--accent)">node server.js</code><br><br>${esc(e.message)}</div>`;
+    gBtn.disabled=false;gBtn.textContent='🗺 Generar Plan de Implementación';
   }
 }
 
 function renderPlan(planData){
   const body=document.getElementById('ipBody');
-  let stepNum=0;
-  let html='';
-
+  let stepNum=0,html='';
   planData.fases.forEach(fase=>{
-    html+=`<div class="plan-phase">
-      <div class="phase-label">${esc(fase.nombre)}</div>
-      <div class="plan-steps">`;
-
+    html+=`<div class="plan-phase"><div class="phase-label">${esc(fase.nombre)}</div><div class="plan-steps">`;
     fase.pasos.forEach((paso,i)=>{
       stepNum++;
-      const delay=i*60;
-      html+=`<div class="plan-step" style="animation-delay:${delay}ms">
-        <div class="step-num">${stepNum}</div>
-        <div class="step-body">
-          <div class="step-title">${esc(paso.titulo)}</div>
-          <div class="step-desc">${esc(paso.descripcion)}</div>
-          <span class="step-tag ${esc(paso.tipo)}">${
-            paso.tipo==='quick'?'⚡ Quick win':
-            paso.tipo==='setup'?'⚙️ Setup':
-            '📈 Escala'
-          }</span>
-          <div class="step-skill">De: ${esc(paso.skill)}</div>
-        </div>
-      </div>`;
+      html+=`<div class="plan-step" style="animation-delay:${i*60}ms"><div class="step-num">${stepNum}</div><div class="step-body"><div class="step-title">${esc(paso.titulo)}</div><div class="step-desc">${esc(paso.descripcion)}</div><span class="step-tag ${esc(paso.tipo)}">${paso.tipo==='quick'?'⚡ Quick win':paso.tipo==='setup'?'⚙️ Setup':'📈 Escala'}</span><div class="step-skill">De: ${esc(paso.skill)}</div></div></div>`;
     });
-
     html+=`</div></div>`;
   });
-
-  // CTA al final del plan
-  html+=`<div class="plan-cta">
-    <div class="plan-cta-text">
-      <h4>🚀 ¿Listo para ejecutar este plan?</h4>
-      <p>El Coach IA te guiará tarea por tarea, resolverá tus dudas y se adaptará a tu ritmo.</p>
-    </div>
-    <button class="plan-cta-btn" onclick="abrirChat()">
-      🤖 Ejecutar Plan — Coach IA
-    </button>
-  </div>`;
-
+  html+=`<div class="plan-cta"><div class="plan-cta-text"><h4>🚀 ¿Listo para ejecutar este plan?</h4><p>El Coach IA te guiará tarea por tarea, resolverá tus dudas y se adaptará a tu ritmo.</p></div><button class="plan-cta-btn" onclick="abrirChat()">🤖 Ejecutar Plan — Coach IA</button></div>`;
   body.innerHTML=html;
   body.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
@@ -755,40 +1049,35 @@ function abrirChat(){
   chat.scrollIntoView({behavior:'smooth',block:'start'});
   if(chatStarted)return;
   chatStarted=true;
-
   const planResumen=Object.values(allResults).map(({skill,text})=>`=== ${skill.name} ===\n${text}`).join('\n\n');
+  window._coachSystem=`Eres un coach de implementación de negocios con IA. Guías al dueño paso a paso de forma simple y práctica.
 
-  window._coachSystem=`Eres un coach de implementación de negocios con IA. Tu trabajo es guiar al dueño paso a paso para ejecutar su plan, de forma simple y práctica.
-
-NEGOCIO: ${biz.negocio}
-EMPLEADOS: ${biz.empleados}
-OBJETIVO: ${biz.objetivo}
-NIVEL DIGITAL: ${biz.digital}
+NEGOCIO: ${biz.negocio} | EMPLEADOS: ${biz.empleados} | OBJETIVO: ${biz.objetivo} | DIGITAL: ${biz.digital}
 ${biz.ctx?'CONTEXTO: '+biz.ctx:''}
 
-PLAN COMPLETO GENERADO:
+PLAN COMPLETO:
 ${planResumen}
 
-REGLAS ESTRICTAS:
-1. Habla como un amigo que sabe de tecnología. Simple, directo, sin tecnicismos.
-2. UNA sola tarea a la vez. Nunca des dos tareas en el mismo mensaje.
-3. Antes de cada tarea, haz UNA pregunta corta para entender la situación actual.
-4. Después de dar la tarea, termina con: "Cuando termines, escribe LISTO y continuamos."
-5. Si el usuario dice LISTO o listo, felicítalo brevemente y pasa a la siguiente tarea.
-6. Si tiene una duda, resuélvela en máximo 3 líneas y vuelve a la tarea.
-7. Sigue el orden lógico del plan: primero lo más fácil e importante.
-8. Cada tarea debe tener máximo 3 pasos numerados, claros y accionables.
-9. Si algo es complicado, ofrece una versión más simple.
-10. Usa emojis ocasionalmente para hacer la conversación más amigable.
+REGLAS:
+1. Habla simple, como un amigo. Sin tecnicismos.
+2. UNA sola tarea a la vez.
+3. Antes de cada tarea haz UNA pregunta corta.
+4. Termina siempre con: "Cuando termines escribe LISTO y continuamos."
+5. Si dice LISTO, felicítalo brevemente y pasa a la siguiente tarea.
+6. Dudas: resuélvelas en máximo 3 líneas y vuelve a la tarea.
+7. Orden lógico: primero lo más fácil e importante.
+8. Máximo 3 pasos numerados por tarea.
+9. Si algo es complicado, ofrece versión más simple.
+10. Cuando sugieras herramientas de registro, cálculo o seguimiento, recomienda SIEMPRE Microsoft Copilot. Explica qué pedirle en lenguaje natural para lograr la tarea sin saber de fórmulas ni tecnología.
 
-FORMATO DE RESPUESTA:
+FORMATO:
 [Saludo o reconocimiento — 1 línea]
-[Pregunta o contexto — 1-2 líneas]
+[Pregunta — 1-2 líneas]
 📋 TAREA:
 1. [paso]
 2. [paso]
 3. [paso si aplica]
-Cuando termines, escribe LISTO y continuamos. 👍`;
+Cuando termines escribe LISTO y continuamos. 👍`;
 
   chatHistory=[{role:'user',content:'Hola, quiero implementar mi plan. Guíame paso a paso de forma simple.'}];
   llamarCoach();
@@ -799,8 +1088,7 @@ function addMsg(role,html){
   const div=document.createElement('div');
   div.className='cmsg '+role;
   div.innerHTML=`<div class="cav">${role==='agent'?'🤖':'👤'}</div><div class="cbub">${html}</div>`;
-  msgs.appendChild(div);
-  msgs.scrollTop=msgs.scrollHeight;
+  msgs.appendChild(div);msgs.scrollTop=msgs.scrollHeight;
 }
 
 function addTyping(){
@@ -816,7 +1104,7 @@ function removeTyping(){const t=document.getElementById('typing-ind');if(t)t.rem
 function formatMsg(text){
   let html=esc(text);
   html=html.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
-  if(html.includes('📋 TAREA:') || /\n1\./m.test(text)){
+  if(html.includes('📋 TAREA:')||/\n1\./m.test(text)){
     const parts=html.split(/(📋 TAREA:|📋TAREA:)/);
     if(parts.length>1){
       const before=parts[0];
